@@ -211,15 +211,15 @@ rebased in — they are **ported by hand**. This skill fetches them and reports 
 
 ## Absorbed-plugin port state
 
-Last upstream commit of each plugin that has been ported into this app (Phase 4 has not landed
-yet — the first port sets every row). Move a row only when its port is in `custom`.
+Last upstream commit of each plugin that has been ported into this app (Phase 4 — all four
+absorbed). Move a row only when its port is in `custom`.
 
 | Plugin | Remote | Ported up to | Target package |
 | --- | --- | --- | --- |
-| Termux:Boot | `upstream-boot/master` | *(not yet ported)* | `com.termux.boot` |
-| Termux:Widget | `upstream-widget/master` | *(not yet ported)* | `com.termux.widget` |
-| Termux:Float | `upstream-float/master` | *(not yet ported)* | `com.termux.window` |
-| Termux:Styling | `upstream-styling/master` | *(not yet ported)* | the 白い熊 Termux UI page (colour schemes / fonts) |
+| Termux:Boot | `upstream-boot/master` | `a8493bd6ba016bc370af34aa65fcbe065cc00ced` (2026-01-20) | `com.termux.boot` |
+| Termux:Widget | `upstream-widget/master` | `b3aacb8175fb2d7167ce8d1ad6817087498aa044` (2026-01-21) | `com.termux.widget` |
+| Termux:Float | `upstream-float/master` | `75352bde928e9888a2aa2ad7e130f16118391b75` (2025-10-29) | `com.termux.window` |
+| Termux:Styling | `upstream-styling/master` | `79338cb19f4b86cae4d2e81e6de60ba7f613bb9b` (2025-06-26) | the 白い熊 Termux UI page (colour schemes / fonts) |
 
 ---
 
