@@ -4,6 +4,19 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `versionCode` = upstream code × 10000 + N. Every release section states its upstream base, then what is built on top of stock; sections after the first are per-release deltas and carry an "Upstream since" subsection distilled from the sync(s) that moved the base.
 
+## 白い熊 Termux 0.118.0+2026-09-26.05-11.g8629e632+015 — 2026-11-29
+
+A sync release: the upstream base moves to **termux/termux-app `master` at [`8629e632`](https://github.com/termux/termux-app/commit/8629e632) (2026-09-26)**; upstream's version literal stays `0.118.0`. `versionCode 1180015`. Changes since +014:
+
+### Fork
+- **Rebased onto the new upstream base** — all 16 fork commits carried over without a conflict; nothing of the fork's own behaviour changes in this release.
+
+### Upstream since `45844885`
+- **Fixed: a `NullPointerException` in the files provider.** Asking `content://com.termux.files/` for the type of a URI without a last path segment no longer throws inside `TermuxOpenReceiver$ContentProvider.getType()`; it answers `null` ([`b4a2c32c`](https://github.com/termux/termux-app/commit/b4a2c32c)). The fork's trusted-callers check in the same provider's `openFile` is untouched.
+- **Fixed: the wrong `jstring` was handed to `ReleaseStringUTFChars`** in the terminal emulator's JNI code (`termux.c`) — without visible effect, since Android ignores that argument ([`084d709f`](https://github.com/termux/termux-app/commit/084d709f)).
+- CI only: the `dependency-submission` and `wrapper-validation` GitHub Actions moved to `v6`, and the wrapper validation can be started by hand.
+- Absorbed plugins: no upstream change — Termux:Boot stays at `a8493bd6`, Termux:Widget at `b3aacb81`, Termux:Float at `75352bde`, Termux:Styling at `79338cb1`.
+
 ## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+014 — 2026-11-28
 
 Built on the same upstream base as +013 — **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (no sync since; no upstream changes to report). `versionCode 1180014`. Changes since +013:
