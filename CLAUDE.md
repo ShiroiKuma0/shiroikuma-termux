@@ -11,10 +11,10 @@ This repo (`ShiroiKuma0/shiroikuma-termux`) is a fork. We track upstream's **`ma
 
 ## Read this first
 
-Before any work, read **`.claude/skills/build-apk/SKILL.md`** (canonical build + delivery) and
-**`.claude/skills/upstream-new-version/SKILL.md`** (upstream sync + rebase, with the mandatory
-proceed-gated upstream-changes table — two of them here, see below). Publishing a release uses the
-**global** `/publish-version` skill — this repo has no local copy.
+Sync, commit and release are the global skills “up”, “c”, “p” with the sheet
+`~/.claude/skills/up/repos/shiroikuma-termux.md` — build command and guards, signing, delivery, the
+absorbed plugins' port state and gate table, what must survive a sync. This repository has no
+skills of its own.
 
 ## Fork workflow — READ THIS FIRST
 
@@ -36,7 +36,7 @@ into `app/`, their own Java packages kept, so porting an upstream change is a ma
 | Termux:Boot | `upstream-boot` → `https://github.com/termux/termux-boot.git` · **`a8493bd6ba016bc370af34aa65fcbe065cc00ced`** (2026-01-20) | `app/src/main/java/com/termux/boot/{BootReceiver,BootJobService}.java` (header comment in `BootReceiver`). Changes: the hard-coded `/data/data/com.termux/files/home/.termux/boot` → `TermuxConstants.TERMUX_BOOT_SCRIPTS_DIR`; the copied `TermuxService` literals → `TermuxConstants.TERMUX_APP.TERMUX_SERVICE{,_NAME}` (+ `EXTRA_RUNNER=app-shell` beside `EXTRA_BACKGROUND`); `Log` → `Logger`. **Dropped**: `BootActivity` + `overview.html` (the "open the app once" launcher screen) and its icons — no second launcher icon. Manifest: `com.termux.boot.BootReceiver` (`BOOT_COMPLETED`, unexported) + `BootJobService` (`BIND_JOB_SERVICE`); `RECEIVE_BOOT_COMPLETED` was already declared. **The receiver fires only once 白い熊 Termux has been opened once after install** (a never-launched package is in the stopped state and gets no `BOOT_COMPLETED`) |
 | Termux:Widget | `upstream-widget` → `https://github.com/termux/termux-widget.git` · **`b3aacb8175fb2d7167ce8d1ad6817087498aa044`** (2026-01-21) | `app/src/main/java/com/termux/widget/` (`NaturalOrderComparator`, `ShortcutFile`, `TermuxCreateShortcutActivity` = the launcher's CREATE_SHORTCUT picker, `TermuxLaunchShortcutActivity` = the token-guarded shortcut target, `TermuxWidgetControlExecutorReceiver` + `TermuxWidgetControlsProviderService` = Android 11+ Device Controls, `TermuxWidgetProvider`, `TermuxWidgetService`, `receivers/SystemEventReceiver`, `utils/ShortcutUtils`; header comment in `TermuxWidgetProvider`), `res/layout/{widget_layout,widget_item,activity_termux_create_shortcut}.xml`, `res/drawable/{ripple_mask.xml,widget_preview.png}`, `res/xml/termux_appwidget_info.xml` (+ `android:description`), `res/values/termux_widget_strings.xml` (entities `白い熊 Termux` / `白い熊 Termux Widget`, help URL = ours). Changes: `TermuxWidgetApplication` → a stub (`setLogConfig` no-op; `TermuxApplication` owns the process), `activities/TermuxWidgetMainActivity` + launcher alias **dropped** (its dynamic-shortcut logic → `ShortcutUtils.create/removeDynamicShortcuts`, driven from the UI page; the limit now subtracts our static shortcuts and `addDynamicShortcuts` is guarded), `R.drawable.ic_launcher` → `R.mipmap.ic_launcher`, the list's colours / text size from `ShiroikumaTheme` (`widget_*`) applied to the `RemoteViews` on every refresh, `widget_layout.xml` black/yellow defaults + `@id/widget_title`. Deps `reactive-streams 1.0.3` + `rxjava 2.2.10` in `app/shiroikuma.gradle`. Files: `~/.shortcuts/` (+ `tasks/`, `icons/`), `~/.termux/widget/dynamic_shortcuts/` |
 | Termux:Float | `upstream-float` → `https://github.com/termux/termux-float.git` · **`75352bde928e9888a2aa2ad7e130f16118391b75`** (2025-10-29) | `app/src/main/java/com/termux/window/` (`FloatingBubbleManager`, `TermuxFloatActivity`, `TermuxFloatPermissionActivity`, `TermuxFloatService`, `TermuxFloatSessionClient`, `TermuxFloatView`, `TermuxFloatViewClient`, `settings/properties/TermuxFloatAppSharedProperties`; header comment in `TermuxFloatService`), `res/layout/float_window.xml` (was `activity_main.xml`), `res/layout/float_permission.xml` (was `activity_permission.xml`), `res/drawable/{floating_window_background,ic_exit_icon,ic_minimize_icon,round_button_with_outline}.xml`, `res/values/termux_float_{strings,dimens}.xml` (`float_app_name` = `白い熊 Termux Float` for the notification title + channel). Changes: `TermuxFloatApplication` → a stub; `TermuxFloatActivity` is **not a launcher activity** (reached from the static shortcut "Floating terminal" and the UI page); notification icon = the app's `R.drawable.ic_service_notification`; the window frame (`float_bg`, `float_border_color`, `float_border_dp`, `float_corner_dp`) is a `GradientDrawable` built by `TermuxFloatView.applyWindowStyle()` (border = padding, corners clip; red stroke while resizing replaces `floating_window_background_resize.xml`), the notification text (`float_notification_text`) overrides upstream's hide/show hint, `TermuxFloatService.reloadStyle()` (static instance) restyles a running window live. **Dropped**: `styles.xml`, `mipmap/ic_service_notification`, launcher icons. The overlay-permission flow is upstream's (`addView` fails → `TermuxFloatPermissionActivity`); `SYSTEM_ALERT_WINDOW` was already declared. Its properties file stays `~/.termux/termux.float.properties`, its prefs `com.termux.window_preferences` (window x/y/size, font size) |
-| Termux:Styling | `upstream-styling` → `https://github.com/termux/termux-styling.git` | no package of its own — absorbed into the **白い熊 Termux UI** page (Phase 4a: its 114 colour schemes (+ the house `shiroikuma.properties`) + 4 fonts under `app/src/main/assets/shiroikuma/`; termux-app already had the `ACTION_RELOAD_STYLE` plumbing) |
+| Termux:Styling | `upstream-styling` → `https://github.com/termux/termux-styling.git` · **`79338cb19f4b86cae4d2e81e6de60ba7f613bb9b`** (2025-06-26) | no package of its own — absorbed into the **白い熊 Termux UI** page (Phase 4a: its 114 colour schemes (+ the house `shiroikuma.properties`) + 4 fonts under `app/src/main/assets/shiroikuma/`; termux-app already had the `ACTION_RELOAD_STYLE` plumbing) |
 
 Shared plumbing of the absorption: `termux-shared`'s `TermuxWidgetAppSharedPreferences.build()` /
 `TermuxFloatAppSharedPreferences.build()` (both overloads) resolve to **this app's own** preferences
@@ -77,7 +77,7 @@ through all of it, so the literal alone says nothing about how current we are.
 | Export / Import + backup engine | **done (Phase 4b)** — one ZIP (`shiroikuma-termux_<yyyy-MM-dd_HH-mm-ss>.zip`, `.part` then rename) of `settings` + tars of `home` and `usr` (白い熊's `baktermux` in the app); import streams the ZIP, restores settings and swaps the trees in from staging — see "UI page → Export / Import" below | `app/src/main/java/com/termux/shiroikuma/backup/{TermuxBackup,TarPack,TarUnpack,PrefsJson,ExportDir,ProcessReaper}.java` (Apache Commons Compress `1.27.1`, declared in `app/shiroikuma.gradle`; `-dontwarn org.tukaani.**` / `com.github.luben.**` / `org.brotli.**` in `app/proguard-rules.pro`), `ui/ExportImportPanel.java` |
 | 保存復元 automation contract v2 | **done (Phase 4b)** — §1 exported receiver, §2 gate, §2a provider data door, §3 progress, §4 manifest; every run in one foreground `dataSync` service — see "UI page → Automation" below | `app/src/main/java/com/termux/shiroikuma/automation/{AutomationAuth,AutomationCallers,AutomationJobs,AutomationProgress,StateExportReceiver,AutomationProvider,AutomationDataService}.java`, `AndroidManifest.xml` (`<queries>`, `FOREGROUND_SERVICE_DATA_SYNC`, receiver / provider / service / 3 `<meta-data>`), `ui/AutomationTokenPreference.java` + `res/layout/preference_widget_regenerate.xml` |
 | App icon | black-yellow traced `>_` prompt in the rounded square (yellow `#FFFF00` line-art on black) — **done (Phase 2)** | `design/shiroikuma-termux-icon.svg` (the source) → `tools/icon/emit_launcher.py` → `app/src/main/res/drawable/ic_foreground.xml` (adaptive foreground), `app/src/main/res/mipmap-{m,h,xh,xxh,xxxh}dpi/ic_launcher{,_round}.png` (legacy), `fastlane/metadata/android/en-US/images/icon.png`; upstream's `art/` generator is superseded by `tools/icon/` |
-| Version tail | `versionName = "<upstream>+<pin>+NNN"`, `versionCode = <upstream code>*10000+N` | `app/shiroikuma.gradle` (applied by the last line of `app/build.gradle`) |
+| Version tail | `versionName = "<upstream>+<pin>+NNN"`, `versionCode = FORK_VERSION_CODE` | `app/shiroikuma.gradle` (applied by the last line of `app/build.gradle`) + `gradle.properties` |
 | Signing | gitignored `keystore.properties` → `~/.android-keystores/shiroikuma-emacs-termux.jks` (alias `Emacs keystore`) | `app/shiroikuma.gradle` → `signingConfigs.release` |
 | Fork links | `https://github.com/ShiroiKuma0/shiroikuma-termux` (+ `/issues`) — **done (Phase 3)** | `TermuxConstants.TERMUX_GITHUB_REPO_NAME = "shiroikuma-termux"`, `TERMUX_GITHUB_REPO_URL` set **literally** (the issues URL derives from it); `TERMUX_API_GITHUB_REPO_NAME` / `_URL` → `ShiroiKuma0/shiroikuma-termux-api` likewise. `TERMUX_GITHUB_ORGANIZATION_*` stay `termux` (the packages / plugin links hang off them) and `TERMUX_GITHUB_WIKI_REPO_URL` is re-anchored to `TERMUX_GITHUB_ORGANIZATION_URL + "/termux-app/wiki"` so the GitHub wiki and `RUN_COMMAND_API_HELP_URL` keep pointing at the manual; `TERMUX_WIKI_URL`, packages site, e-mail and reddit stay upstream's |
 | De-branding | our name + our GitHub links everywhere user-visible — **done (Phase 3)** | About page and `TermuxUtils.getImportantLinksMarkdownString` follow the constants (no code change); the donate row is dropped by removing the `configureDonatePreference(context)` call in `app/src/main/java/com/termux/app/activities/SettingsActivity.java` (upstream's `root_preferences.xml` ships it `isPreferenceVisible="false"`, and upstream's signature check would have shown it for our key); `fastlane/metadata/android/en-US/{short,full}_description.txt`; `README.md` fork header above upstream's body. Untouched on purpose: `manifestPlaceholders.*_APP_NAME` in `app/build.gradle` (no manifest uses them), `msg_report_issue` / the "GitHub Issues for Termux apps" headings (upstream's community text) |
@@ -344,35 +344,32 @@ below) the automation reply is exactly `ERROR:no-storage-access` — no SAF fall
 
 - The upstream base lives in `app/build.gradle` `defaultConfig` as upstream's own `versionCode 118`
   / `versionName "0.118.0"` literals. **We never edit them.** `app/shiroikuma.gradle` — applied by
-  the **last** line of `app/build.gradle` — reads them back and overwrites the two fields with our
-  derived pair, so a rebase brings a new base in automatically. It must stay the last line: upstream
+  the **last** line of `app/build.gradle` — reads the name back and overwrites both fields with
+  ours, so a rebase brings a new base in automatically. It must stay the last line: upstream
   runs `validateVersionName(versionName)` inline in `defaultConfig` with a strict SemVer regex that
   allows one `+`, and our form carries two.
 - The pin is `git merge-base HEAD master` (the upstream commit our patches sit on — not our HEAD, not
   `master`'s tip) shortened to 8 chars, plus that commit's own committer date **and time, in UTC**
   (`%ct` epoch → `yyyy-MM-dd.HH-mm`). It moves only on a sync.
-- `BUILD_NUMBER` (in `gradle.properties`) is our per-build `N`:
+- `BUILD_NUMBER` (in `gradle.properties`) is the `NNN` of the NEXT build:
   `versionName = "<upstream>+<YYYY-MM-DD>.<HH-MM>.g<sha8>+<NNN>"` (e.g.
-  `0.118.0+2026-09-11.22-27.g45844885+001`), `versionCode = <upstream code>*10000 + N` (plain
-  integer, e.g. `1180001`). Zero-padded to 3 digits **in the name only**. The `buildFork` task bumps
-  it after every successful build.
-- **`BUILD_NUMBER` runs MONOTONICALLY. Reset it to `1` ONLY when upstream's `versionCode` itself
-  moves** — never merely because a sync moved the `.g<sha>` pin. An installer compares `versionCode`
-  and nothing else; upstream leaves `118` standing for months on `master`, so resetting `N` on a
-  sync would send `versionCode` *backwards* and make every sync a downgrade by construction.
-- `buildFork` enforces this: it records `LAST_BUILT_VERSION_CODE` in `gradle.properties` and
-  **refuses to build** a `versionCode` that does not exceed it (checked from the task graph, before
-  the long native build). Raise `BUILD_NUMBER` past the last built tail; never lower it.
+  `0.118.0+2026-09-26.05-11.g8629e632+018`), zero-padded to 3 digits. It starts again at `+000` on
+  every new base (every new pin) and rises by one per build within a base.
+- `FORK_VERSION_CODE` (in `gradle.properties`) is the `versionCode` of the NEXT build: a plain
+  number, one higher with every build, never reset and computed from nothing (it started at
+  `1180018` on 2026-12-10; up to +017 the code was `<upstream code>*10000 + N`). `buildFork` raises
+  both after a success and refuses a code that does not exceed the last release APK built in the
+  tree, or a file name that already exists in `~/tmp`.
 - APK: `shiroikuma-termux_<versionName>_universal.apk`, copied to `~/tmp/`. Release builds are
   **universal** (all four ABIs in one APK) — upstream splits per ABI only when
   `TERMUX_SPLIT_APKS_FOR_RELEASE_BUILDS=1`, which we never set. The versionName contains no `_`
-  (Debian's rule, inherited across the family) and no `~` (`git check-ref-format` rejects it, so
-  `/publish-version` could not tag).
+  (Debian's rule, inherited across the family) and no `~` (`git check-ref-format` rejects it, so a
+  release could not be tagged).
 
 ### Build commands
 
 ```bash
-# Our build: signed release → ~/tmp + bump BUILD_NUMBER (use this)
+# Our build: signed release → ~/tmp + raise BUILD_NUMBER and FORK_VERSION_CODE (use this)
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/home/shiroikuma/android-sdk ./gradlew buildFork --console=plain < /dev/null
 # Release APK only (no copy / no bump) — the toolchain test
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/home/shiroikuma/android-sdk ./gradlew :app:assembleRelease --console=plain < /dev/null
@@ -428,7 +425,7 @@ Multi-module Gradle build: `:app` (activity, service, installer, settings), `:te
 | Backup engine + automation contract (fork) | `app/src/main/java/com/termux/shiroikuma/{backup,automation}/` — see "UI page → Export / Import" and "→ Automation" above |
 | Constants (names, paths, URLs, package ids) | `termux-shared/src/main/java/com/termux/shared/termux/TermuxConstants.java` |
 | String entities (`TERMUX_APP_NAME` &c.) | `app/src/main/res/values/strings.xml`, `termux-shared/src/main/res/values/strings.xml` (both carry the `<!DOCTYPE>` entity block) |
-| Launcher icon sources | `art/ic_launcher.svg`, `art/generate-launcher-images.sh`, `app/src/main/res/drawable/ic_foreground.xml` |
+| Launcher icon sources | `design/shiroikuma-termux-icon.svg` → `tools/icon/emit_launcher.py` → `app/src/main/res/drawable/ic_foreground.xml`, the mipmaps, the fastlane icon (upstream's `art/` generator is superseded) |
 | Store metadata | `fastlane/metadata/android/en-US/` |
 
 ## Hard rules
@@ -444,53 +441,28 @@ Multi-module Gradle build: `:app` (activity, service, installer, settings), `:te
   the key later means uninstall + restore for everything.
 - **Never `targetSdk` above 28** — upstream's deliberate choice; Android 10+ enforces W^X on
   higher targets and the whole package ecosystem breaks.
-- **Never commit/push unprompted.** Build, deliver, and stop; 白い熊 tests. Commit + push only on
-  their explicit **"Push"** — which means commit, then `git push --force-with-lease origin custom`
-  (after a rebase `custom` is rewritten; `master` fast-forwards with a plain push).
+- **Never commit or push unprompted.** Build, deliver, and stop; 白い熊 tests.
 - `keystore.properties`, `local.properties` and `*.jks` are gitignored — never commit them.
   (Upstream's `app/testkey_untrusted.jks` is theirs and already tracked; leave it.)
 - **Always run `adb`, `scp` and `git status`/`git diff` with `dangerouslyDisableSandbox: true`**
   (the sandbox blocks adb's server socket and invents phantom untracked dotfiles at the repo root).
 - **After ANY functional change, build and deliver automatically** — the global `/after-build`
-  standing authorization; never wait for "build it". Every build bumps `BUILD_NUMBER`; never
-  overwrite or delete an older APK, in `~/tmp/` or on the phone.
-- On new upstream commits, run the **`upstream-new-version`** skill — it presents the proceed-gated
-  upstream-changes table (and a second one for the absorbed plugins' upstreams) **before** any
-  rebasing, then fast-forwards `master`, rebases `custom`, keeps `BUILD_NUMBER` counting, and builds
-  the next `+NNN`.
-- **Rebase grep guard.** After every rebase, before building, grep for upstream branding that
-  re-entered user-visible strings and re-de-brand:
-  `p='= "Termux"\|= "termux-app"\|ENTITY TERMUX_APP_NAME "Termux"\|termux/termux-app'; grep -rn "$p" termux-shared/src/main/java/com/termux/shared/termux/TermuxConstants.java app/src/main/res/values/strings.xml termux-shared/src/main/res/values/strings.xml fastlane/ | sed 's#// Default:.*##' | grep "$p"`
-  (code namespaces, internal ids, log tags and upstream's copyright / attribution stay as upstream
-  wrote them — only the user-visible name, links and icon are ours).
-- **Absorbed-plugin rebase guard (Phase 4c).** termux-app's `master` never touches
-  `app/src/main/java/com/termux/{boot,widget,window}/` (those packages exist only here), so a rebase
-  cannot conflict inside them — but it CAN touch what they lean on. After every rebase, before
-  building: (1) `git diff master --stat -- termux-shared/src/main/java/com/termux/shared/termux/settings/preferences/Termux{Widget,Float}AppSharedPreferences.java`
-  must still show our `absorbedPluginContext` fallback in both `build()` overloads; (2) the manifest
-  block "shiroikuma-termux (Phase 4c)" and the two shortcuts in `res/xml/shortcuts.xml` are intact;
-  (3) `grep -rn "R.drawable.ic_launcher\|R.mipmap.ic_service_notification\|activity_main\|activity_permission" app/src/main/java/com/termux/{boot,widget,window}` is empty;
-  (4) if upstream renamed anything in `TermuxConstants.TERMUX_{BOOT,WIDGET,FLOAT}_APP` /
-  `TERMUX_SERVICE` / `TermuxSession.execute`, the three packages are the callers to fix. Porting a
-  plugin's own upstream change: `git fetch upstream-<boot|widget|float>`, `git diff <sha in the
-  table>..upstream-<x>/master -- app/src/main/java app/src/main/res app/src/main/AndroidManifest.xml`,
-  apply by hand (the file headers list every local deviation), update the sha in the table.
+  standing authorization; never wait for "build it". Never overwrite or delete an older APK, in
+  `~/tmp/` or on the phone.
+- **After every rebase**, before building: the re-branding guard and the absorbed-plugin guard of
+  the sheet's heading 9. termux-app's `master` never touches
+  `app/src/main/java/com/termux/{boot,widget,window}/`, so a rebase cannot conflict inside them —
+  but it CAN touch what they lean on (`TermuxWidgetAppSharedPreferences` /
+  `TermuxFloatAppSharedPreferences` with our `absorbedPluginContext`, `TermuxConstants`,
+  `TermuxSession.execute`). Porting a plugin's own upstream change: the sheet's heading 8; the
+  copied files' headers list every local deviation.
 
-### CHANGELOG.md is unified — never fork it, never overwrite upstream's
+### Changelog
 
-Upstream ships **no** `CHANGELOG.md` (its history is GitHub release notes), so ours is the root
-`CHANGELOG.md`, our sections newest first, in the same shape the sister forks use:
-
-- Fork entries are `## 白い熊 Termux <tag> — <YYYY-MM-DD>`, newest first, each naming the upstream
-  base it is built on (`0.118.0` + the pin), and are **per-release deltas** — only the first release
-  lists everything.
-- Every release section carries **(a)** our changes and **(b)** an **"Upstream since `<previous base
-  sha>`"** subsection distilled from the proceed-gate table of the sync(s) that moved the base —
-  that is the "merged changelog" published with each release. The absorbed plugins' upstream changes
-  go in the same subsection, one line each, named by plugin.
-- Should upstream ever add a `CHANGELOG.md`, ours moves **above** theirs in the same file, byte for
-  byte as they wrote it below; a rebase conflict there is resolved "keep both blocks, ours on top".
-- The same text goes in the GitHub release notes. The **global `/publish-version` skill** does both.
+Ours is `CHANGELOG-shiroikuma.md` (upstream ships none): `## <version> — <date>`, newest first,
+`### 白い熊 Termux` with our changes, `### Upstream termux-app <range>` with what upstream brought —
+the absorbed plugins' upstream changes one line each, named by plugin. Between releases the top
+section is `## Unreleased`.
 
 ## Commit convention — no Claude attribution
 
