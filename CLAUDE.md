@@ -192,6 +192,22 @@ access can harvest one of 自由作業盤's and attach it. So identity comes fro
   応用管理 can restore only after its 「Restore」 switch is on.
 - `FileReceiverActivity.handleUrlAndFinish`: setting on → asks before running `~/bin/termux-url-opener`.
 
+**A provider of ours may run before Termux's Application exists (+017).** The shared-UID 白い熊
+Termux:X11 runs every component in the process `com.termux`, and the system rebinds its
+accessibility service (KeyInterceptor) the moment the UID's processes die (an update, a crash, boot)
+— the process is then born as termux-x11's (`dumpsys activity processes`: `class=com.termux.x11.LorieApp`,
+`packageList={com.termux.x11, com.termux}`). The framework creates a second package's Application
+only for its activities, services and receivers; a provider gets a bare package context whose
+`getApplicationContext()` is `null`, and `TermuxApplication.onCreate()` has not run (no
+`TermuxAppSharedProperties`). On +015 that was "ERROR:cannot start: NullPointerException" for every
+`run_command` until Termux's window was opened. `ApplicationStarter.ensure(ctx)`
+(`com.termux.shiroikuma`; an explicit broadcast to its unexported manifest `Receiver`, waits ≤ 15 s
+on the Binder thread) is therefore the first thing `AutomationProvider.call` and
+`TrustedCallers.refuseFileAccess` do; failure answers `ERROR:not ready: Termux's application did not
+start in this process`. **Any new provider door starts with it and never calls
+`getApplicationContext()` bare.** The catch-all of `run_command` answers `ERROR:cannot start:
+<Class>[: message] at <frame> < …` (`AutomationProvider.where`, also traced).
+
 Refusals: `files/shiroikuma/trusted-callers-refused.txt` (time TAB door TAB caller TAB reason, capped
 at 256 KB; never `*.log`); the newest shows in the 「Last refusal」 row.
 
