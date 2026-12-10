@@ -4,12 +4,15 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
-## Unreleased
+## 0.118.0+2026-09-26.05-11.g8629e632+018 — 2026-12-10
+
+Built on the same upstream base as +015 — **termux/termux-app `master` at [`8629e632`](https://github.com/termux/termux-app/commit/8629e632) (2026-09-26)** (no sync since; no upstream changes to report, and none from the absorbed plugins). `versionCode 1180018`. Changes since +015 (builds +016 and +017 were not released):
 
 ### 白い熊 Termux
 - **Commands from other apps work again right after an update.** On +015, from its install until Termux's window was opened, every command request from 白い熊 自由作業盤 was refused with “ERROR:cannot start: NullPointerException” — so sshd was not restarted and the phone could not be reached by ssh. The cause: the shared-UID 白い熊 Termux:X11 runs in the same process, and after an update the system starts that process for Termux:X11's accessibility service, without Termux's own application. The automation door (`content://com.termux.automation`) and the trusted-callers check of the files provider now start Termux's application themselves before anything else (+017).
 - **A refused command request says where it failed.** The answer “ERROR:cannot start: …” now carries the exception's class, message and first frames instead of the class name alone, and the same line goes into the refusal trace shown in 「Last refusal」 (+016).
-- Build: `versionCode` is now the plain tracked number `FORK_VERSION_CODE` (1180018 for the next build), and the build counter starts again at `+000` on every new upstream base.
+- **Version numbering.** `versionCode` is now a plain tracked number, one higher with every build (`1180018` for this release — still above every earlier one, so it installs as an upgrade). The build counter at the end of the name starts again at `+000` on every new upstream base. The build refuses to overwrite an APK that already exists.
+- The fork's history moved from `CHANGELOG.md` to `CHANGELOG-shiroikuma.md`, in the shape all 白い熊 forks share.
 
 ## 0.118.0+2026-09-26.05-11.g8629e632+015 — 2026-11-29
 
