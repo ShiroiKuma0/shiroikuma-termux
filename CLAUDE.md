@@ -384,11 +384,12 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/home/shiroikuma/andro
 instead of upstream's JitPack artifact: the publish task above lands
 `com.termux:termux-shared:<SHIROIKUMA_TERMUX_SHARED_VERSION>` (+ `terminal-view`, `terminal-emulator`
 at the same version, which its POM needs) in `~/.m2`. The version lives in `gradle.properties`
-(`0.118.0-sk1`; upstream base in front, `-skN` bumped whenever the library changes in a way a sister
+(`0.118.0-sk2`; upstream base in front, `-skN` bumped whenever the library changes in a way a sister
 fork must pick up) and is applied by the one-line `apply from: 'shiroikuma.gradle'` at the end of
 each of the three library modules' `build.gradle` (the script re-labels upstream's `release`
 publication in `afterEvaluate`; upstream's literal `0.118.0` stays untouched). After a sync that
-touches `termux-shared`, re-publish and bump the suffix in both repos' `gradle.properties`.
+touches `termux-shared`, `terminal-view` or `terminal-emulator` (白い熊, 2026-12-10), re-publish and
+bump the suffix in both repos' `gradle.properties`.
 
 The first build runs upstream's `downloadBootstraps` (four `bootstrap-<arch>.zip` from
 `termux/termux-packages` releases into `app/src/main/cpp/`, gitignored via `*.zip`, SHA-256
