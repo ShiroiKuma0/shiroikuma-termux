@@ -4,6 +4,18 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
+## Unreleased
+
+### 白い熊 Termux
+- **Rebased onto the new upstream base** — all 25 fork commits carried over without a conflict; the build counter starts again at `+000` on the new base.
+
+### Upstream termux-app `8629e632`..`5dbc6ec2`
+- **Fixed: terminal output and responses becoming severely delayed after long use.** The reader thread posted one wakeup to the main thread for every read, so a busy session piled them up and output fell further and further behind; now at most one wakeup is queued at a time ([`5b507a89`](https://github.com/termux/termux-app/commit/5b507a89)).
+- **Fixed: extra whitespace in copied terminal text.** A cleared row kept its line-wrap flag after a resize or a scroll, so copied text could gain stray spaces or wrongly joined lines ([`72b82e6b`](https://github.com/termux/termux-app/commit/72b82e6b)).
+- **Changed: a hardware keyboard's Print Screen key is left to the system,** so it takes a screenshot; it no longer sends `ESC [32~` to the terminal ([`73ad7805`](https://github.com/termux/termux-app/commit/73ad7805)).
+- **Fixed: the size limit for long OSC sequences** (OSC 52 clipboard, image data) was chosen before the OSC number had arrived — the emulator waited for a `:` instead of the `;` that ends it — so long clipboard pastes from programs could be cut at the default limit ([`5dbc6ec2`](https://github.com/termux/termux-app/commit/5dbc6ec2)).
+- Absorbed plugins: no upstream change — Termux:Boot stays at `a8493bd6`, Termux:Widget at `b3aacb81`, Termux:Float at `75352bde`, Termux:Styling at `79338cb1`.
+
 ## 0.118.0+2026-09-26.05-11.g8629e632+018 — 2026-12-10
 
 Built on the same upstream base as +015 — **termux/termux-app `master` at [`8629e632`](https://github.com/termux/termux-app/commit/8629e632) (2026-09-26)** (no sync since; no upstream changes to report, and none from the absorbed plugins). `versionCode 1180018`. Changes since +015 (builds +016 and +017 were not released):
