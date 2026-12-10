@@ -22,6 +22,7 @@ import com.termux.app.RunCommandService;
 import com.termux.shared.termux.TermuxConstants;
 import com.termux.shared.termux.TermuxConstants.TERMUX_APP.RUN_COMMAND_SERVICE;
 import com.termux.shared.termux.plugins.TermuxPluginUtils;
+import com.termux.shiroikuma.ApplicationStarter;
 import com.termux.shiroikuma.backup.TermuxBackup;
 
 import org.json.JSONArray;
@@ -85,7 +86,10 @@ public class AutomationProvider extends ContentProvider {
     public Bundle call(@NonNull String method, @Nullable String arg, @Nullable Bundle extras) {
         Context ctx = getContext();
         if (ctx == null) return fail("ERROR:not ready");
-        ctx = ctx.getApplicationContext();
+        // This process may have been born for another package of the shared UID (白い熊 Termux:X11's
+        // accessibility service) — then Termux's Application does not exist yet and is started here.
+        ctx = ApplicationStarter.ensure(ctx);
+        if (ctx == null) return fail("ERROR:not ready: Termux's application did not start in this process");
 
         // The command door has a gate of its own (the Android permission, the Trusted callers
         // list, allow-external-apps) — not the backup contract's pinned pair and token.
@@ -160,8 +164,46 @@ public class AutomationProvider extends ContentProvider {
             }
             return ok("OK:accepted");
         } catch (Throwable t) {
-            return fail("ERROR:cannot start: " + t.getClass().getSimpleName());
+            String where = where(t);
+            TrustedCallers.trace(ctx, door, safeCallerName(ctx), "cannot start: " + where);
+            return fail("ERROR:cannot start: " + where);
         }
+    }
+
+    @NonNull
+    private static String safeCallerName(@NonNull Context ctx) {
+        try {
+            return TrustedCallers.callerName(ctx, null);
+        } catch (Throwable t) {
+            return "uid " + Binder.getCallingUid();
+        }
+    }
+
+    /**
+     * Where a Throwable came from, for the caller to read: class, message, the first frames, and
+     * the same for its cause — {@code NullPointerException: … at a.B.c(B.java:12) < d.E.f(E.java:3)}.
+     */
+    @NonNull
+    static String where(@NonNull Throwable t) {
+        StringBuilder sb = new StringBuilder();
+        Throwable cur = t;
+        for (int depth = 0; cur != null && depth < 3; depth++) {
+            if (depth > 0) sb.append("; caused by ");
+            sb.append(cur.getClass().getSimpleName());
+            String message = cur.getMessage();
+            if (message != null && !message.isEmpty()) {
+                sb.append(": ").append(message.length() > 160 ? message.substring(0, 160) + "…" : message);
+            }
+            StackTraceElement[] frames = cur.getStackTrace();
+            int shown = frames == null ? 0 : Math.min(frames.length, 6);
+            for (int i = 0; i < shown; i++) {
+                StackTraceElement f = frames[i];
+                sb.append(i == 0 ? " at " : " < ").append(f.getClassName()).append('.').append(f.getMethodName())
+                    .append('(').append(f.getFileName()).append(':').append(f.getLineNumber()).append(')');
+            }
+            cur = cur.getCause() == cur ? null : cur.getCause();
+        }
+        return sb.toString().replace('\n', ' ').replace('\r', ' ');
     }
 
     /** The header, returned from the call and never put inside the archive. */

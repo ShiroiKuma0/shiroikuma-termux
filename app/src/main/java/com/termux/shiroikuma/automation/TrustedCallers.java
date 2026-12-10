@@ -101,7 +101,8 @@ public final class TrustedCallers {
 
     @NonNull
     private static SharedPreferences prefs(@NonNull Context context) {
-        return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        Context app = context.getApplicationContext(); // null in a process born for a sister package
+        return (app != null ? app : context).getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     // ---- the setting and the list ---------------------------------------------------------------
@@ -260,6 +261,10 @@ public final class TrustedCallers {
      */
     @Nullable
     public static String refuseFileAccess(@NonNull Context context, @Nullable String declared, @NonNull String path, @NonNull String mode) {
+        // The files provider can be the first thing of Termux asked for in a process born for a
+        // sister package: without the Application there are no preferences to read.
+        Context app = com.termux.shiroikuma.ApplicationStarter.ensure(context);
+        if (app != null) context = app;
         if (!isEnforced(context)) return null;
         String refused = verifyCaller(context, declared, ROLE_RUN);
         if (refused == null) return null;
@@ -271,7 +276,8 @@ public final class TrustedCallers {
 
     @NonNull
     public static File traceFile(@NonNull Context context) {
-        return new File(new File(context.getApplicationContext().getFilesDir(), TRACE_DIR), TRACE_FILE);
+        Context app = context.getApplicationContext();
+        return new File(new File((app != null ? app : context).getFilesDir(), TRACE_DIR), TRACE_FILE);
     }
 
     /** time TAB door TAB caller TAB reason. Never throws. */
