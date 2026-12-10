@@ -10,7 +10,7 @@ A fork of [Termux](https://github.com/termux/termux-app) with **major additions*
 
 Installs **over** the stock Termux (app id `com.termux` kept so the Termux package ecosystem keeps working); the whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`0.118.0+2026-09-26.05-11.g8629e632+018`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
+**📥 Latest release: [`0.118.0+2026-12-10.13-33.g5dbc6ec2+000`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
 
 </div>
 
