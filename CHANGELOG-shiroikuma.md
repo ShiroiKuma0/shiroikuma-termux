@@ -4,10 +4,12 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
-## Unreleased
+## 0.118.0+2026-12-10.13-33.g5dbc6ec2+000 — 2026-12-10
+
+Built on a new upstream base — **termux/termux-app `master` at [`5dbc6ec2`](https://github.com/termux/termux-app/commit/5dbc6ec2) (2026-12-10)**, four commits after +018's `8629e632`, all in `terminal-emulator`. `versionCode 1180019`.
 
 ### 白い熊 Termux
-- **Rebased onto the new upstream base** — all 25 fork commits carried over without a conflict; the build counter starts again at `+000` on the new base.
+- **Rebased onto the new upstream base** — all 25 fork commits carried over without a conflict; the build counter starts again at `+000` on the new base. No change of the fork's own behaviour since +018.
 
 ### Upstream termux-app `8629e632`..`5dbc6ec2`
 - **Fixed: terminal output and responses becoming severely delayed after long use.** The reader thread posted one wakeup to the main thread for every read, so a busy session piled them up and output fell further and further behind; now at most one wakeup is queued at a time ([`5b507a89`](https://github.com/termux/termux-app/commit/5b507a89)).
