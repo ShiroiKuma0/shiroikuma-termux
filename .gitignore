@@ -43,7 +43,8 @@ Thumbs.db
 # app/testkey_untrusted.jks is already tracked, and gitignore never touches a tracked file.)
 /keystore.properties
 *.jks
-# Agent config is committed (CLAUDE.md, .claude/skills/); only the machine-local settings are not.
+# CLAUDE.md is committed; no skill lives in this repository (the global skills "up", "c", "p"
+# read the sheet ~/.claude/skills/up/repos/shiroikuma-termux.md). Machine-local settings are not.
 /.claude/settings.local.json
 # Agent working files: generator scripts, intermediate data, throwaway exports.
 /.scratch/
