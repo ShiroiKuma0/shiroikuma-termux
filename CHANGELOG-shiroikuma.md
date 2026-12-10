@@ -1,60 +1,73 @@
 # Changelog
 
-This file carries the history of **白い熊 Termux** — 白い熊's fork of [Termux](https://github.com/termux/termux-app) — newest first. Upstream ships no `CHANGELOG.md` (its history is its GitHub release notes), so this file is the fork's alone; should upstream ever add one, it goes below this block untouched. Built-and-signed APKs are on the [Releases page](https://github.com/ShiroiKuma0/shiroikuma-termux/releases). The app keeps the id `com.termux` and installs **over** the stock Termux, signed with the one key of the whole `com.termux` shared-UID family.
+This file carries the history of **白い熊 Termux** — 白い熊's fork of [Termux](https://github.com/termux/termux-app) — newest first. Upstream ships no changelog file (its history is its GitHub release notes), so this file is the fork's alone. Built-and-signed APKs are on the [Releases page](https://github.com/ShiroiKuma0/shiroikuma-termux/releases). The app keeps the id `com.termux` and installs **over** the stock Termux, signed with the one key of the whole `com.termux` shared-UID family.
 
-Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `versionCode` = upstream code × 10000 + N. Every release section states its upstream base, then what is built on top of stock; sections after the first are per-release deltas and carry an "Upstream since" subsection distilled from the sync(s) that moved the base.
+Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
-## 白い熊 Termux 0.118.0+2026-09-26.05-11.g8629e632+015 — 2026-11-29
+## Unreleased
+
+### 白い熊 Termux
+- **Commands from other apps work again right after an update.** On +015, from its install until Termux's window was opened, every command request from 白い熊 自由作業盤 was refused with “ERROR:cannot start: NullPointerException” — so sshd was not restarted and the phone could not be reached by ssh. The cause: the shared-UID 白い熊 Termux:X11 runs in the same process, and after an update the system starts that process for Termux:X11's accessibility service, without Termux's own application. The automation door (`content://com.termux.automation`) and the trusted-callers check of the files provider now start Termux's application themselves before anything else (+017).
+- **A refused command request says where it failed.** The answer “ERROR:cannot start: …” now carries the exception's class, message and first frames instead of the class name alone, and the same line goes into the refusal trace shown in 「Last refusal」 (+016).
+- Build: `versionCode` is now the plain tracked number `FORK_VERSION_CODE` (1180018 for the next build), and the build counter starts again at `+000` on every new upstream base.
+
+## 0.118.0+2026-09-26.05-11.g8629e632+015 — 2026-11-29
 
 A sync release: the upstream base moves to **termux/termux-app `master` at [`8629e632`](https://github.com/termux/termux-app/commit/8629e632) (2026-09-26)**; upstream's version literal stays `0.118.0`. `versionCode 1180015`. Changes since +014:
 
-### Fork
+### 白い熊 Termux
 - **Rebased onto the new upstream base** — all 16 fork commits carried over without a conflict; nothing of the fork's own behaviour changes in this release.
 
-### Upstream since `45844885`
+### Upstream termux-app `45844885`..`8629e632`
 - **Fixed: a `NullPointerException` in the files provider.** Asking `content://com.termux.files/` for the type of a URI without a last path segment no longer throws inside `TermuxOpenReceiver$ContentProvider.getType()`; it answers `null` ([`b4a2c32c`](https://github.com/termux/termux-app/commit/b4a2c32c)). The fork's trusted-callers check in the same provider's `openFile` is untouched.
 - **Fixed: the wrong `jstring` was handed to `ReleaseStringUTFChars`** in the terminal emulator's JNI code (`termux.c`) — without visible effect, since Android ignores that argument ([`084d709f`](https://github.com/termux/termux-app/commit/084d709f)).
 - CI only: the `dependency-submission` and `wrapper-validation` GitHub Actions moved to `v6`, and the wrapper validation can be started by hand.
 - Absorbed plugins: no upstream change — Termux:Boot stays at `a8493bd6`, Termux:Widget at `b3aacb81`, Termux:Float at `75352bde`, Termux:Styling at `79338cb1`.
 
-## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+014 — 2026-11-28
+## 0.118.0+2026-09-11.22-27.g45844885+014 — 2026-11-28
 
 Built on the same upstream base as +013 — **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (no sync since; no upstream changes to report). `versionCode 1180014`. Changes since +013:
 
-### UI & theming
+### 白い熊 Termux
+
+#### UI & theming
 - **The terminal's menu hides and shows the extra keys.** The long-press menu has a new switch, 「Extra keys row」 (「追加キーの行」), directly under 「Keep screen on」. It removes the rows of extra keys above the keyboard (ESC, CTRL, ALT, the arrows …) and brings them back — with a keyboard that carries these keys itself, the rows only cost a fifth of the screen. Until now this was reachable only by Ctrl+Alt+K / Volume Up+K and by a long press on the drawer's KEYBOARD button.
 - The switch sets upstream's own preference, so the choice is **remembered across restarts** and stays in step with the key combination and the drawer's long press.
 
-## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+013 — 2026-11-28
+## 0.118.0+2026-09-11.22-27.g45844885+013 — 2026-11-28
 
 Built on the same upstream base as +011 — **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (no sync since; no upstream changes to report). `versionCode 1180013`. Changes since +011 (build +012 was not released; +013 is +012 plus the menu order):
 
-### Major features
+### 白い熊 Termux
+
+#### Major features
 - **Trusted callers — only chosen apps may run commands in Termux or restore its data.** The `RUN_COMMAND` permission is a one-tap grant for any app that asks, which is not enough once a command in Termux can lead further. The new setting 「Accept commands only from trusted callers」 (UI page → External apps, **on by default**; switching it off asks first) puts a list in front of the door: every installed app that requests the permission appears with two switches, 「Run commands」 and 「Restore」, both off until switched on. Switching one on stores the app's package name and the SHA-256 of its signing certificate; a re-signed app is refused, with a red note, until it is switched off and on again.
 - **A new door that knows its caller.** A trusted app sends its command with `ContentResolver.call()` on `content://com.termux.automation`, method `run_command`, with the same extras as a `RUN_COMMAND` intent. There the system names the caller, and Termux checks its package and certificate against the list; the answer is `OK:accepted` or `ERROR:<reason>`, and the command's result still travels through the result PendingIntent. The manifest declares `shiroikuma.automation.run_command = 1` so a caller can tell the method exists. The Android permission and `allow-external-apps` are still required.
 - **The old door is shut while the setting is on.** `RunCommandService` (reached by `startService`, which carries no sender) refuses every request that did not come through the provider. The creator of a result PendingIntent is deliberately not accepted as proof of identity: another app can obtain one. With the setting off, the service behaves exactly as upstream's.
 
-### Fixes & behaviour
+#### Fixes & behaviour
 - **The files provider no longer lets any permission holder write Termux's files.** `content://com.termux.files` allowed a holder of `RUN_COMMAND` to open any file under Termux's files for writing (`.bashrc`, `$PREFIX/bin`). While the setting is on, opening a file without a URI grant for it needs the caller's 「Run commands」 switch; what `termux-open` hands a viewer keeps working through its grant.
 - **Restore needs the 「Restore」 switch** while the setting is on (`import` of the automation provider, on top of its pinned callers): `ERROR:caller not trusted for restore: <package>`. The list is kept on the device and never exported, so a restore cannot grant trust — on a fresh install the switch is set once before a restore from another app.
 - **A shared URL asks first.** While the setting is on, sharing a URL to Termux asks before `~/bin/termux-url-opener` runs.
 - **Refusals are recorded** in `files/shiroikuma/trusted-callers-refused.txt` (time, door, caller, reason); the newest is shown in the 「Last refusal」 row.
 - Known limit: with the setting on, `am startservice … RUN_COMMAND` from Termux's own shell is refused too.
 
-### UI & theming
+#### UI & theming
 - **App language dialog in its new form**: the title with a globe; 日本語, then English, as two full-width pills that never scroll (the current one thick and bold); under them a framed box that scrolls by itself, with 「System default」 first; Cancel. Every pill and row shows a flag (bundled images from Noto Color Emoji), the language's own name over its country, and the tag — `ja` is shown as `ja-JP`, `en` as `en-US`.
 - **「白い熊 Termux UI」 is the first row of the terminal's menu**, above 「Show side menu」.
 
-## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+011 — 2026-11-24
+## 0.118.0+2026-09-11.22-27.g45844885+011 — 2026-11-24
 
 Built on the same upstream base as +008 — **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (no sync since; no upstream changes to report). `versionCode 1180011`. Changes since +008 (builds +009 and +010 were not released; +010 crashed on opening the UI page, fixed here):
 
-### Major features
+### 白い熊 Termux
+
+#### Major features
 - **The whole app in Japanese.** Upstream Termux has no Japanese translation; the fork now carries a full one: `values-ja/` twins of every string file of `app`, `termux-shared` and `terminal-view` — 439 keys, key sets and placeholders equal to the English files.
 - **App language** — the first section of the 白い熊 Termux UI page: 「Language: …」 opens a list with 「System default」, English and 日本語 and applies the choice at once, for this app only. The choice is stored with the page's settings (it travels in the export), is re-asserted at every start, and below Android 13 also reaches notifications, the launcher widget and automation replies. The app declares its languages to the system (`res/xml/locales_config.xml`).
 - **External apps** — a new section of the UI page for the `RUN_COMMAND` door that other apps (白い熊 自由作業盤 first of all) start commands through: 「Allow external apps」 is the `allow-external-apps` line of `termux.properties` as a switch (an existing line is replaced, a commented-out one revived, otherwise the line is appended; a symlinked file keeps its link; the door opens or closes at once), with the apps that hold the permission, the battery-optimisation state and the 「Display over other apps」 grant beside it. While the property is off, Termux says so once per start in a dialog — 「Open settings」, Cancel, 「Never show again」. The `RUN_COMMAND` contract itself is upstream's, unchanged.
 
-### UI & theming
+#### UI & theming
 - **The UI page is a folding accordion under a chip index.** On top a thick 「App settings ›」 pill to Termux's own settings; under it a wrapping row of small chips, one per section, each with the section's icon — tap a chip to unfold its section and scroll to it, long-press and drag to reorder (the chips move under the finger, the sections follow). Every section folds on a tap of its heading (› folded, ⌄ open) and starts folded; order and fold state are remembered and exported. The section icons take one of seven colours by what a section is.
 - **Every row redrawn**: an icon in every label, coloured by what the row does and sized by the label; rows that open or run something are outlined pills that hug their label (the main one of a section 3 dp and bold, 「Remove dynamic shortcuts」 red); rows with an explanation get a bold label, dim-gold text and a thin left rule; a colour's hex now stands at the right beside its swatch, so the explanations it used to overwrite are shown; 2 dp row padding and smaller indents.
 - **Outlined switches** — a round 2 dp outline with a solid dot, never filled — on the page and in the terminal's menu.
@@ -64,36 +77,40 @@ Built on the same upstream base as +008 — **termux/termux-app `master` at [`45
 - **Menu panel and text-selection bar**: a 2 dp frame with rounded corners by default (was 1 dp, square), and COPY · PASTE · MORE… are outlined pills instead of bare text.
 - **Dialog buttons**: the one action a dialog is for is a 3 dp bold pill, every other a 1.25 dp one.
 
-### Fixes & behaviour
+#### Fixes & behaviour
 - The start-up dialog's 「Open settings」 and `ShiroikumaUiActivity.open(context, key)` unfold the named section and scroll to it.
 - 「Battery optimisation」 and 「Display over other apps」 open the system's own page once the grant is given, instead of doing nothing.
 - The word “folder” is gone from the fork's strings and comments: a directory is a directory.
 
-## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+008 — 2026-09-13
+## 0.118.0+2026-09-11.22-27.g45844885+008 — 2026-09-13
 
 Built on the same upstream base as +006 — **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (no sync since; no upstream changes to report). `versionCode 1180008`. Changes since +006:
 
-### UI & theming
+### 白い熊 Termux
+
+#### UI & theming
 - **Text-selection toolbar in the house look.** The COPY · PASTE · MORE… bar over a selection is now our own `ShiroikumaSelectionToolbar` — a black bar with yellow text and border, following the Menus rows of the UI page (`menu_bg`, `menu_text`, `menu_border_color`, `menu_border_dp`, `menu_corner_dp`) — instead of the platform floating toolbar, which cannot be themed (it re-wraps the window context in `Theme.DeviceDefault` and takes only light/dark from the app). It behaves as before: hides while a handle is dragged, follows the selection as it moves or scrolls, sits above the selection when there is room and below it otherwise, never under the keyboard; PASTE is dimmed while the clipboard is empty. Implemented as an `ActionMode` of ours over a non-focusable `PopupWindow` one window layer above the selection handles, installed through a small factory seam in `terminal-view`'s `TextSelectionCursorController` (`setFloatingActionModeFactory`), so upstream's selection logic is untouched.
 - **Settings screens in yellow.** Every activity except the terminal one — Settings and all its sub-screens, Help, About / Report, the widget's shortcut picker, the float permission page — now receives `ThemeOverlay.Shiroikuma.Secondary` from `ShiroikumaLifecycle`: pure black ground (was Material's dark grey), yellow titles, dim-yellow summaries, yellow switches and category headings.
 - **「Show side menu」** is the first row of the terminal's context menu (the one MORE… opens, also reached by a right-click or the menu key): it opens the left sessions drawer, so the drawer no longer depends on an edge swipe that gesture navigation fights over.
 
-### Build pipeline
+#### Build pipeline
 - **Our `termux-shared` for the sister forks.** `./gradlew publishReleasePublicationToMavenLocal` now publishes this repo's `termux-shared` (+ `terminal-view`, `terminal-emulator`) to `~/.m2` as `com.termux:termux-shared:0.118.0-sk1` — 白い熊 names and links in `TermuxConstants`, the absorbed-plugin preference lookups — for shiroikuma-termux-api to build against instead of upstream's JitPack artifact. A one-line `apply from: 'shiroikuma.gradle'` at the end of each of the three library modules re-labels upstream's `release` publication to `SHIROIKUMA_TERMUX_SHARED_VERSION` (`gradle.properties`); upstream's literal `0.118.0` stays untouched.
 - Docs: the bundled colour-scheme count corrected to 114 + the house scheme; the sync skill's post-rebase checklist gained the `terminal-view` seam.
 
-## 白い熊 Termux 0.118.0+2026-09-11.22-27.g45844885+006 — 2026-09-13
+## 0.118.0+2026-09-11.22-27.g45844885+006 — 2026-09-13
 
 First release. Built on **termux/termux-app `master` at [`45844885`](https://github.com/termux/termux-app/commit/4584488513c099f2e98bcfcd00f006d213248729)** (committed 2026-09-11 22:27 UTC / 2026-09-12 local; upstream `versionCode 118` / `versionName 0.118.0`, months past the 0.118.x store releases — Sixel/iTerm images, the 100 KB OSC 52 clipboard buffer, the multi-window margin flicker fix are all in). `versionCode 1180006`. Everything below is added on top of upstream.
 
-### Major features
+### 白い熊 Termux
+
+#### Major features
 - **白い熊 Termux UI page** (`com.termux.shiroikuma.ui.ShiroikumaUiActivity`) — one page for the whole look of the app, opened by a long-press on the drawer's gear, from the terminal context menu (upstream's *Style* slot, relabelled), from the first row of the Settings root screen, and from a static launcher shortcut. Translucent over the terminal so every change **previews live** through upstream's `ACTION_RELOAD_STYLE` path (throttled to one reload per 80 ms).
 - **Export / Import** of the whole installation — settings plus `home` and `usr` as tar entries inside one zip — with a restore that swaps the trees in atomically and works into a fresh install before its first launch.
 - **Sister-app backup-automation contract v2** — exported receiver, gate, provider data door, progress broadcasts and a foreground service, so 保存復元 (shiroikuma-jiyusagyoban) can back the app up unattended.
 - **Termux:Boot, Termux:Widget and Termux:Float absorbed** into the app as `com.termux.boot`, `com.termux.widget` and `com.termux.window`; **Termux:Styling absorbed** into the UI page (its colour schemes and fonts bundled). No plugin APKs, no second launcher icon.
 - **Fork identity**: the name 白い熊 Termux, the black-and-yellow traced icon, our links; app id, namespace and `sharedUserId` stay `com.termux`.
 
-### UI & theming (白い熊 Termux UI)
+#### UI & theming (白い熊 Termux UI)
 - House look throughout the page: black/yellow palette, a 36/54/72/90 dp size ladder, text-wide underlined section headings, 5 dp rows, pill buttons, chain-closing dialogs (`ShiroikumaDialogs`, `ShiroikumaPreference`, `ShiroikumaSeekBarPreference`, `ShiroikumaTheme`, `preference_*shiroikuma*` layouts, `shiroikuma_{dialog,pill}_bg` drawables).
 - **Terminal section** — a live sample row; Background / Foreground / Cursor colour pickers (`ShiroikumaColorPicker`: four ARGB sliders, alpha disabled for terminal colours, recent-colour swatches kept in `recent_colors`), written as `key=#RRGGBB` lines to `~/.termux/colors.properties` by `TerminalStyleFiles`; **Colour scheme…** picker (`ShiroikumaSchemePicker`) over the 114 termux-styling schemes plus the house `shiroikuma.properties`, bundled under `assets/shiroikuma/colors/`; **Font** picker (`ShiroikumaFontPicker`, each entry drawn in its own glyphs) over the bundled Cascadia Code, Fantasque Sans Mono, Fira Code and Meslo (OFL/Apache, licence texts beside them) plus `~/.termux/fonts/*.ttf|otf`, with *Add font…* importing a file through the system picker; the chosen font is copied to `~/.termux/font.ttf`; **Font size** slider (`TermuxAppSharedPreferences.setFontSize`).
 - **Extra keys row** — `extrakeys_bg`, `extrakeys_text`, `extrakeys_active_text`, `extrakeys_active_bg`, text size, border width/colour, corner radius — applied via `ExtraKeysView.setButtonColors` and an `OnHierarchyChangeListener` that styles each `MaterialButton` as `reload()` adds it (`ShiroikumaChrome.applyExtraKeys`).
@@ -106,7 +123,7 @@ First release. Built on **termux/termux-app `master` at [`45844885`](https://git
 - `ShiroikumaDefaults` writes the house `colors.properties` once on first run when none exists (marker `defaults_written`).
 - The page's `onResume` fires one extra reload, since an opaque system picker may have stopped the terminal activity in between.
 
-### Backup & automation
+#### Backup & automation
 - **Export / Import panel** (`ExportImportPanel`, a port of raikidoban's): one bordered box, the export directory shown in yellow (red when unset), the last-backup line, an all-select checkbox and per-category checkboxes with *Home* and *Packages* indented under *Data*, pill buttons *Cancel* ‖ *Import* *Export*, a progress line while a run is in flight (Cancel stops the job). Success opens an info dialog whose OK closes the chain — dialog, panel, page; failures leave the panel open; an import ends with *Later* / *Restart now* (`makeRestartActivityTask` + `Runtime.exit(0)`). Before a data export the panel prompts when the app is not battery-exempt; before a `data.*` restore it warns that restoring packages closes all terminal sessions.
 - **Export directory** row: an absolute path, chosen with the system tree picker and resolved to `/storage/emulated/0/…` or `/storage/XXXX-XXXX/…` (`ExportDir`); a red second line "All-files access not granted — tap to grant" while `MANAGE_EXTERNAL_STORAGE` is missing on API 30+ (tap opens the grant page; long-press always opens the picker). **Last export** row shows the newest `shiroikuma-termux_*.zip`, queried on a background thread on every resume.
 - **Archive** `shiroikuma-termux_<yyyy-MM-dd_HH-mm-ss>.zip`, written as `.part` and renamed (`TermuxBackup`, Apache Commons Compress 1.27.1, Zip64 always, `manifest.json` first): `manifest.json` (format `shiroikuma-termux` v1, app version, timestamp, categories, per-tree byte totals), `settings.json` (typed dump of `com.termux_preferences` minus `current_session`, and `shiroikuma_ui`; `PrefsJson`), `settings/termux.properties`, `settings/config/termux.properties`, `settings/colors.properties`, `settings/font.ttf`, `settings/fonts/*`, `data/home.tar`, `data/usr.tar`.
@@ -120,7 +137,7 @@ First release. Built on **termux/termux-app `master` at [`45844885`](https://git
 - **`AutomationDataService`** (`foregroundServiceType="dataSync"`, unexported, partial wakelock, notification channel `shiroikuma_backup` with progress in the notification text): every run — the panel's too — executes here, so one engine has one runner; modes file export (§1 + panel), descriptor export (§2a), descriptor import (§2a + panel); a stale job id stops silently; the panel follows its job through `AutomationJobs.Listener`.
 - **Manifest**: `<queries>` for both callers, `FOREGROUND_SERVICE_DATA_SYNC`, the receiver / provider / service, and the integer `<meta-data>` `shiroikuma.automation.contract`=2, `.format`=1, `.min_format`=1.
 
-### Absorbed plugins
+#### Absorbed plugins
 - **Termux:Boot** (upstream `termux/termux-boot` at `a8493bd6`, 2026-01-20) → `com.termux.boot.{BootReceiver,BootJobService}`: `~/.termux/boot/` scripts run at `BOOT_COMPLETED` through `TermuxService` (`EXTRA_RUNNER=app-shell`, background). The hard-coded paths and service literals now come from `TermuxConstants`; `Log` → `Logger`. The "open the app once" `BootActivity`/`overview.html` launcher screen is dropped — the receiver fires once 白い熊 Termux has been opened once after install.
 - **Termux:Widget** (upstream `termux/termux-widget` at `b3aacb81`, 2026-01-21) → `com.termux.widget.*`: the `~/.shortcuts` (+ `tasks/`, `icons/`) home-screen widget (`TermuxWidgetProvider`, `TermuxWidgetService`, natural-order sorting), the launcher's *Create shortcut* picker (`TermuxCreateShortcutActivity`), the token-guarded shortcut target (`TermuxLaunchShortcutActivity`), dynamic shortcuts on the app icon (`ShortcutUtils`, API 25+, `~/.termux/widget/dynamic_shortcuts/`, driven from the UI page; the limit subtracts our static shortcuts), Android 11+ Device Controls (`TermuxWidgetControlsProviderService` + executor receiver), `SystemEventReceiver`; `widget_layout.xml` in black/yellow defaults, the list's colours and text size from the UI page applied to the `RemoteViews` on every refresh; the plugin's own main activity and launcher alias dropped, `TermuxWidgetApplication` reduced to a stub. Dependencies `reactive-streams 1.0.3` + `rxjava 2.2.10`.
 - **Termux:Float** (upstream `termux/termux-float` at `75352bde`, 2025-10-29) → `com.termux.window.*`: `TermuxFloatService` (foreground, notification channel labelled 白い熊 Termux Float), `TermuxFloatView` / `FloatingBubbleManager` (the movable, resizable overlay window with minimise/exit buttons), `TermuxFloatSessionClient` / `TermuxFloatViewClient`, `TermuxFloatPermissionActivity` (the overlay-permission flow), `TermuxFloatActivity` (starts the service and finishes — reached from the static shortcut *Floating terminal* and the UI page, **not** a launcher activity). The window frame (`float_bg`, `float_border_color`, `float_border_dp`, `float_corner_dp`) is a `GradientDrawable` built by `TermuxFloatView.applyWindowStyle()` (red stroke while resizing), the notification text is settable, `reloadStyle()` restyles a running window; its `~/.termux/termux.float.properties` and `com.termux.window_preferences` (window x/y/size, font size) stay as upstream's.
@@ -128,14 +145,14 @@ First release. Built on **termux/termux-app `master` at [`45844885`](https://git
 - **Shared plumbing**: `termux-shared`'s `TermuxWidgetAppSharedPreferences.build()` and `TermuxFloatAppSharedPreferences.build()` (both overloads) resolve to this app's own preferences file when the caller is `com.termux` (`absorbedPluginContext`), instead of looking up a plugin package that is no longer installed (the `exitAppOnError` overload would otherwise kill the app with a dialog). `TermuxConstants.TERMUX_{BOOT,WIDGET,FLOAT}_APP_NAME` stay upstream's (they label the plugin projects in About's link list); `app/proguard-rules.pro` keeps the three packages' constructors. Static launcher shortcuts *Floating terminal* and *白い熊 Termux UI* added to `res/xml/shortcuts.xml` beside upstream's three.
 - Standalone Termux:Boot / Widget / Float must be uninstalled once this build is on the phone: they share the UID and the same `~/.termux/boot` and `~/.shortcuts`, so both copies would run every boot script twice and offer every widget twice.
 
-### Identity & packaging
+#### Identity & packaging
 - App id, namespace and `sharedUserId` remain `com.termux` — the fork installs over stock Termux (which must be uninstalled first if it carries another signature), and the whole family (this app, 白い熊 Termux API, X11, GUI, GNU Emacs) shares the UID and one signing key.
 - Launcher icon: a traced hollow `>_` prompt inside a rounded-square frame, yellow `#FFFF00` line art on black — `design/shiroikuma-termux-icon.svg` → `tools/icon/emit_launcher.py` → the adaptive foreground `ic_foreground.xml`, the legacy `mipmap-*/ic_launcher{,_round}.png` and `fastlane/metadata/android/en-US/images/icon.png`; upstream's `art/` generator is superseded.
 - `TermuxConstants.TERMUX_APP_NAME` = 白い熊 Termux (launcher label via the `TERMUX_APP_NAME` entity in both `strings.xml` files, notification channels and titles, crash reports, the logcat tag); `TERMUX_API_APP_NAME` = 白い熊 Termux API. `TERMUX_GITHUB_REPO_URL` and the Termux:API repo URL point at `ShiroiKuma0/shiroikuma-termux` and `ShiroiKuma0/shiroikuma-termux-api` (issues URLs derive from them); `TERMUX_SITE` / `TERMUX_WIKI` are pinned to the literal "Termux Site" / "Termux Wiki" and the GitHub-wiki URL re-anchored to `termux/termux-app/wiki`, so the manual and `RUN_COMMAND_API_HELP_URL` keep pointing at upstream's documentation. The About page and the important-links list follow the constants.
 - The donate row is removed from Settings (`configureDonatePreference` no longer called). Store metadata (`fastlane/metadata/android/en-US/{short,full}_description.txt`) rewritten for the fork. Fork README (this repo's story) and this changelog replace upstream's README body.
 - `ShiroikumaUiActivity` exported for the launcher shortcut; the `shiroikuma_ui` row wired into `root_preferences.xml`.
 
-### Build pipeline
+#### Build pipeline
 - `app/shiroikuma.gradle`, applied by the last line of `app/build.gradle` (after upstream's inline SemVer `validateVersionName`, which allows only one `+`): reads upstream's untouched `versionCode 118` / `versionName "0.118.0"` and overwrites them with `versionName = "<upstream>+<base date>.<HH-MM>.g<sha8>+<NNN>"` (the pin = `git merge-base HEAD master`, its committer time in UTC, resolved through `providers.exec` so the configuration cache re-resolves it) and `versionCode = <upstream code> * 10000 + N`.
 - `BUILD_NUMBER` and `LAST_BUILT_VERSION_CODE` in `gradle.properties`; the counter runs monotonically and is reset only when upstream's own `versionCode` moves.
 - The `buildFork` task: `assembleRelease` (R8, signed from the gitignored `keystore.properties` — the one keystore of the whole `com.termux` family), copies the universal APK to `~/tmp/shiroikuma-termux_<versionName>_universal.apk`, bumps `BUILD_NUMBER`, records the versionCode it shipped; refuses from the task graph, before the long native build, when `keystore.properties` is missing or the versionCode would not exceed the last built one.
