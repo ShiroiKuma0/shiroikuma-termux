@@ -243,6 +243,13 @@
             </intent-filter>
         </receiver>
 
+        <!-- shiroikuma-termux: delivering a broadcast here is what makes the framework create
+             TermuxApplication in a process that was born for a sister package of the shared UID
+             (ApplicationStarter) — a provider alone never does. -->
+        <receiver
+            android:name=".shiroikuma.ApplicationStarter$Receiver"
+            android:exported="false" />
+
         <provider
             android:name=".shiroikuma.automation.AutomationProvider"
             android:authorities="${applicationId}.automation"
