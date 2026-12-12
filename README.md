@@ -10,7 +10,7 @@ A fork of [Termux](https://github.com/termux/termux-app) with **major additions*
 
 Installs **over** the stock Termux (app id `com.termux` kept so the Termux package ecosystem keeps working); the whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`0.118.0+2026-12-10.13-33.g5dbc6ec2+000`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
+**📥 Latest release: [`0.118.0+2026-12-11.12-37.g29e2f153+000`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
 
 </div>
 
@@ -95,7 +95,7 @@ The launcher icon is a traced **`>_` prompt in a rounded square — yellow line 
 
 ## Versioning
 
-`custom` is rebased onto every commit of upstream's `master`, so the version pins the upstream commit each release is built on: `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>` — e.g. `0.118.0+2026-09-11.22-27.g45844885+006` is upstream `0.118.0`'s branch at `45844885` (committed 2026-09-11 22:27 UTC) with our build counter at 006. `versionCode` = upstream code × 10000 + N, so every build installs as an upgrade. Tags carry the same string, without a `v`.
+`custom` is rebased onto every commit of upstream's `master`, so the version pins the upstream commit each release is built on: `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>` — e.g. `0.118.0+2026-09-11.22-27.g45844885+006` is upstream `0.118.0`'s branch at `45844885` (committed 2026-09-11 22:27 UTC) with our build counter at 006. `versionCode` is a plain number, one higher with every build, so every build installs as an upgrade. Tags carry the same string, without a `v`.
 
 ---
 
