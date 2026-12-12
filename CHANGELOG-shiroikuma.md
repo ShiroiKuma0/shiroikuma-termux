@@ -4,6 +4,19 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
+## Unreleased
+
+Built on a new upstream base — **termux/termux-app `master` at [`29e2f153`](https://github.com/termux/termux-app/commit/29e2f153) (2026-12-11)**, two commits after +000's `5dbc6ec2`, in `terminal-emulator` and `termux-shared`.
+
+### 白い熊 Termux
+- **Rebased onto the new upstream base** — all 28 fork commits carried over without a conflict; the build counter starts again at `+000` on the new base.
+- The library publication for the sister forks moves to `0.118.0-sk3` (upstream's change to the `TerminalSessionClient` interface reaches `terminal-emulator` and `termux-shared`).
+
+### Upstream termux-app `5dbc6ec2`..`29e2f153`
+- **Added: TIFF images in the terminal.** Inline images in the iTerm2 format that arrive as TIFF — `chafa -f iterm2` sends TIFF — are now decoded (uncompressed, JPEG including `JPEGTables`, and PackBits; little- and big-endian), since Android's `BitmapFactory` cannot read TIFF ([`29e2f153`](https://github.com/termux/termux-app/commit/29e2f153)).
+- **Internal: fuller logs of image-decoding failures.** `TerminalSessionClient` gains `hasLogLevelDebug()` / `hasLogLevelVerbose()`, and at a raised log level a failed image decode logs the whole stack trace instead of the message alone ([`432440c0`](https://github.com/termux/termux-app/commit/432440c0)).
+- Absorbed plugins: no upstream change — Termux:Boot stays at `a8493bd6`, Termux:Widget at `b3aacb81`, Termux:Float at `75352bde`, Termux:Styling at `79338cb1`.
+
 ## 0.118.0+2026-12-10.13-33.g5dbc6ec2+000 — 2026-12-10
 
 Built on a new upstream base — **termux/termux-app `master` at [`5dbc6ec2`](https://github.com/termux/termux-app/commit/5dbc6ec2) (2026-12-10)**, four commits after +018's `8629e632`, all in `terminal-emulator`. `versionCode 1180019`.
