@@ -4,6 +4,21 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
+## Unreleased
+
+Built on a new upstream base — **termux/termux-app `master` at [`e61a5bec`](https://github.com/termux/termux-app/commit/e61a5bec) (2026-12-19)**, four commits after +004's `29e2f153`, in `app`, `terminal-emulator` and `terminal-view`. `versionCode 1180025`.
+
+### 白い熊 Termux
+- **Rebased onto the new upstream base** — all 32 fork commits carried over without a conflict; the build counter starts again at `+000` on the new base.
+- The library publication for the sister forks moves to `0.118.0-sk4` (upstream's changes reach `terminal-emulator` and `terminal-view`; no interface gains a method).
+
+### Upstream termux-app `29e2f153`..`e61a5bec`
+- **Changed: no toast when a background session changes its title.** Programs that keep rewriting the title to show progress — AI coding tools among them — caused a flood of toasts; the drawer's list still follows the new title ([`e61a5bec`](https://github.com/termux/termux-app/commit/e61a5bec), [#5088](https://github.com/termux/termux-app/issues/5088)).
+- **Fixed: text to the left of an inline image is drawn.** In a row holding a Sixel or iTerm image, the text left of the image was not drawn and the text after it started one column late ([`8f175af7`](https://github.com/termux/termux-app/commit/8f175af7)).
+- **Added: the selection and the cursor show over images.** A selection or cursor on an image cell is drawn as a semi-transparent overlay instead of vanishing behind the picture ([`e2b18af4`](https://github.com/termux/termux-app/commit/e2b18af4)).
+- **Performance: image cells are drawn in batches.** Contiguous cells of one image row are drawn in one call, and the rectangles are reused, so scrolling over images makes less garbage ([`b9b45ebd`](https://github.com/termux/termux-app/commit/b9b45ebd)).
+- Absorbed plugins: no upstream change — Termux:Boot stays at `a8493bd6`, Termux:Widget at `b3aacb81`, Termux:Float at `75352bde`, Termux:Styling at `79338cb1`.
+
 ## 0.118.0+2026-12-11.12-37.g29e2f153+004 — 2026-12-20
 
 Same upstream base as +000 (`29e2f153`); builds +001–+003 were test builds of this release. No upstream change, and the absorbed plugins are unchanged too.
