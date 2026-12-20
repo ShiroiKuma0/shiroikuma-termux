@@ -4,7 +4,7 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
-## Unreleased
+## 0.118.0+2026-12-19.23-24.ge61a5bec+000 — 2026-12-20
 
 Built on a new upstream base — **termux/termux-app `master` at [`e61a5bec`](https://github.com/termux/termux-app/commit/e61a5bec) (2026-12-19)**, four commits after +004's `29e2f153`, in `app`, `terminal-emulator` and `terminal-view`. `versionCode 1180025`.
 
