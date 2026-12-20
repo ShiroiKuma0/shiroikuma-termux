@@ -4,7 +4,9 @@ This file carries the history of **白い熊 Termux** — 白い熊's fork of [T
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha8>+<NNN>`: `custom` is rebased onto every commit of upstream's `master`, and the pin names the upstream commit the release is built on; `NNN` starts again at `+000` on every new base. `versionCode` is a plain number, one higher with every build (up to +017 it was upstream code × 10000 + N). Each release section carries `### 白い熊 Termux` (what is built on top of stock; sections after the first are per-release deltas) and, when the base moved, `### Upstream termux-app <range>` with what upstream brought, the absorbed plugins' upstreams included.
 
-## Unreleased
+## 0.118.0+2026-12-11.12-37.g29e2f153+004 — 2026-12-20
+
+Same upstream base as +000 (`29e2f153`); builds +001–+003 were test builds of this release. No upstream change, and the absorbed plugins are unchanged too.
 
 ### 白い熊 Termux
 - **The colour-scheme picker gets the black-yellow filter head** (the “Filters” look settled on 2026-12-15): a search field with the count “found / 123” and a ✕ that clears every filter; a share bar of the two states **Dark** (76) and **Light** (47), told from each scheme’s background — a tap chooses a state, a second tap goes back to All, a held segment shows its name and count; the filter row with the chosen state and a non-default sort as tokens (✕ switches one off), or the pinned chips when nothing is on; the fold button with a badge counting what is on; and the fold-under with the groups **State** (All · Dark · Light, with counts) and **Sort by** (Name · Brightness, a second tap reverses) in two sizes (“All” wraps every chip, “Less” keeps one line per group), the help line and “Clear”. Filtering is live. The fold-under scrolls away with the list and stays open, with its size, until it is folded. Chips are dragged within their group, up into the row to pin and back down to unpin; held and let go, a chip explains itself with a pill to the new section. No 族 (the list is not of apps) and no ⋮ (the picker has no other actions).

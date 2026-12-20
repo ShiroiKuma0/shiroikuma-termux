@@ -10,7 +10,7 @@ A fork of [Termux](https://github.com/termux/termux-app) with **major additions*
 
 Installs **over** the stock Termux (app id `com.termux` kept so the Termux package ecosystem keeps working); the whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`0.118.0+2026-12-11.12-37.g29e2f153+000`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
+**📥 Latest release: [`0.118.0+2026-12-11.12-37.g29e2f153+004`](https://github.com/ShiroiKuma0/shiroikuma-termux/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-termux/releases)
 
 </div>
 
@@ -18,16 +18,16 @@ Installs **over** the stock Termux (app id `com.termux` kept so the Termux packa
 
 ## 🎨 白い熊 Termux UI — the whole look on one page
 
-Long-press the drawer's gear (or pick **白い熊 Termux UI** from the terminal's context menu, the first row of Settings, or the launcher shortcut) and every visible surface of the app is in front of you, **previewing live on the terminal behind the translucent page** as you drag a slider or pick a colour.
+Tap **白い熊 Termux UI** at the top of the side drawer (or pick it from the terminal's context menu, the first row of Settings, or the launcher shortcut) and every visible surface of the app is in front of you, **previewing live on the terminal behind the translucent page** as you drag a slider or pick a colour.
 
 The page is a **folding accordion under a chip index**: a row of small chips, one per section, jumps to a section on a tap and reorders the page on a long-press drag; every section folds on its heading and starts folded. Actions are outlined pills, switches are outlined too, and every row carries an icon coloured by what it does.
 
 - **App language** — System default, English or 日本語, for this app only; the whole app is translated.
 - **External apps** — `allow-external-apps` as a switch, with the apps that hold the `RUN_COMMAND` permission and the grants that door needs; a dialog at start says so while it is off.
 - **Trusted callers** — the `RUN_COMMAND` permission is one tap for any app; with 「Accept commands only from trusted callers」 (on by default) only the apps you switch on — 「Run commands」 and 「Restore」, each pinned to its signing certificate — get through, by a provider call where the system names the caller. Refusals are recorded.
-- **Terminal** — background, foreground and cursor pickers (a four-slider ARGB picker with recent swatches), a **Colour scheme** list with all 114 termux-styling schemes plus the house black-and-yellow one, a **Font** list with its own glyph preview (Cascadia Code, Fantasque Sans Mono, Fira Code and Meslo bundled; *Add font…* imports any `.ttf`/`.otf` into `~/.termux/fonts`), and a font-size slider. Everything is written to Termux's own `~/.termux/colors.properties` and `font.ttf`, so the terminal itself stays stock.
+- **Terminal** — background, foreground and cursor pickers (a four-slider ARGB picker with recent swatches), a **Colour scheme** list with all 114 termux-styling schemes plus the house black-and-yellow one — searchable, split into Dark and Light, sortable by name or brightness — a **Font** list with its own glyph preview (Cascadia Code, Fantasque Sans Mono, Fira Code and Meslo bundled; *Add font…* imports any `.ttf`/`.otf` into `~/.termux/fonts`), and a font-size slider. Everything is written to Termux's own `~/.termux/colors.properties` and `font.ttf`, so the terminal itself stays stock.
 - **Extra keys row** — background, text, active colours, text size, border and corner radius, applied to every button as the row is rebuilt.
-- **Drawer / sessions** — drawer background, button text, icon tint, session text, selected-session background, dead-session text, text size.
+- **Drawer / sessions** — the drawer in the black-and-yellow look: pills for Settings, the UI page, Keyboard and New session, each icon in a colour of its own, the current session framed, a red **✕ on every session to kill it** (after a confirmation; a long press offers Rename and Kill), and a **splitter** at the drawer's right edge to drag it wider or narrower. Every one of those colours is a setting, with the text colours and size.
 - **Toolbar / status bar** — the toolbar, status-bar and navigation-bar colours of Settings, Help, Report and our own page.
 - **Dialogs / menus** — background, text, title, button and border/corner styling for our dialogs, the terminal's context menu and the text-selection toolbar (COPY · PASTE · MORE…, replaced by one of ours because the platform's cannot be themed); the context menu also carries a switch, **Extra keys row**, that hides and shows the extra keys above the keyboard; upstream's platform dialogs and the Settings screens get the black-and-yellow overlay too.
 - **Widget** and **Floating terminal** — the absorbed plugins' colours and frames, restyled on every placed widget and on a running floating window.
