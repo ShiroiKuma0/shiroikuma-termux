@@ -295,8 +295,26 @@
             android:widgetLayout="@layout/preference_widget_color_swatch"
             android:persistent="false" />
         <com.termux.shiroikuma.ui.ShiroikumaPreference
-            android:key="drawer_icon_tint"
-            android:title="@string/shiroikuma_ui_drawer_icon_tint"
+            android:key="drawer_icon_settings"
+            android:title="@string/shiroikuma_ui_drawer_icon_settings"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="drawer_icon_ui"
+            android:title="@string/shiroikuma_ui_drawer_icon_ui"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="drawer_icon_keyboard"
+            android:title="@string/shiroikuma_ui_drawer_icon_keyboard"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="drawer_icon_new"
+            android:title="@string/shiroikuma_ui_drawer_icon_new"
             android:layout="@layout/preference_shiroikuma_indent1"
             android:widgetLayout="@layout/preference_widget_color_swatch"
             android:persistent="false" />
@@ -307,8 +325,28 @@
             android:widgetLayout="@layout/preference_widget_color_swatch"
             android:persistent="false" />
         <com.termux.shiroikuma.ui.ShiroikumaPreference
-            android:key="session_selected_bg"
-            android:title="@string/shiroikuma_ui_session_selected_bg"
+            android:key="session_selected_frame"
+            android:title="@string/shiroikuma_ui_session_selected_frame"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="session_icon"
+            android:title="@string/shiroikuma_ui_session_icon"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="session_kill"
+            android:title="@string/shiroikuma_ui_session_kill"
+            android:summary="@string/shiroikuma_ui_session_kill_summary"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="drawer_splitter"
+            android:title="@string/shiroikuma_ui_drawer_splitter"
+            android:summary="@string/shiroikuma_ui_drawer_splitter_summary"
             android:layout="@layout/preference_shiroikuma_indent1"
             android:widgetLayout="@layout/preference_widget_color_swatch"
             android:persistent="false" />
@@ -774,6 +812,73 @@
     </com.termux.shiroikuma.ui.ShiroikumaSectionCategory>
 
     <com.termux.shiroikuma.ui.ShiroikumaSectionCategory
+        android:key="section_filters"
+        android:title="@string/shiroikuma_ui_section_filters">
+
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:summary="@string/shiroikuma_filters_hint"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:selectable="false"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="filter_base"
+            android:title="@string/shiroikuma_filter_role_base"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="filter_state_dark"
+            android:title="@string/shiroikuma_filter_role_dark"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="filter_state_light"
+            android:title="@string/shiroikuma_filter_role_light"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaPreference
+            android:key="filter_badge"
+            android:title="@string/shiroikuma_filter_role_badge"
+            android:layout="@layout/preference_shiroikuma_indent1"
+            android:widgetLayout="@layout/preference_widget_color_swatch"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaSeekBarPreference
+            android:key="filter_on_frame_dp"
+            android:title="@string/shiroikuma_filter_role_on_frame"
+            android:layout="@layout/preference_shiroikuma_seekbar"
+            app:skMin="1"
+            app:skMax="6"
+            app:skUnit="dp"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaSeekBarPreference
+            android:key="filter_glow_dp"
+            android:title="@string/shiroikuma_filter_role_glow"
+            android:layout="@layout/preference_shiroikuma_seekbar"
+            app:skMin="0"
+            app:skMax="12"
+            app:skUnit="dp"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaSeekBarPreference
+            android:key="filter_bar_dp"
+            android:title="@string/shiroikuma_filter_role_bar"
+            android:layout="@layout/preference_shiroikuma_seekbar"
+            app:skMin="2"
+            app:skMax="10"
+            app:skUnit="dp"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaSeekBarPreference
+            android:key="filter_bar_dim_pct"
+            android:title="@string/shiroikuma_filter_role_bar_dim"
+            android:layout="@layout/preference_shiroikuma_seekbar"
+            app:skMin="10"
+            app:skMax="100"
+            app:skUnit="%"
+            android:persistent="false" />
+    </com.termux.shiroikuma.ui.ShiroikumaSectionCategory>
+
+    <com.termux.shiroikuma.ui.ShiroikumaSectionCategory
         android:key="section_maintenance"
         android:title="@string/shiroikuma_ui_section_maintenance">
 
@@ -781,6 +886,11 @@
             android:key="reset_order"
             android:title="@string/shiroikuma_page_reset_order"
             android:summary="@string/shiroikuma_page_reset_order_desc"
+            android:persistent="false" />
+        <com.termux.shiroikuma.ui.ShiroikumaActionPreference
+            android:key="reset_filter_order"
+            android:title="@string/shiroikuma_filter_reset_order"
+            android:summary="@string/shiroikuma_filter_reset_order_desc"
             android:persistent="false" />
         <com.termux.shiroikuma.ui.ShiroikumaActionPreference
             android:key="reset_ui"

@@ -68,6 +68,12 @@ public class ShiroikumaUiActivity extends AppCompatActivity {
         }
     }
 
+    /** Unfolds the section (or the row's section) {@code key} and brings it into view. */
+    public void reveal(@NonNull String key) {
+        androidx.fragment.app.Fragment f = getSupportFragmentManager().findFragmentById(R.id.shiroikuma_ui_container);
+        if (f instanceof ShiroikumaUiFragment) ((ShiroikumaUiFragment) f).reveal(key);
+    }
+
     /** The page's ground and bars from their roles — the layout and the theme carry no colour. */
     public void applyPageColors() {
         android.view.View root = findViewById(R.id.shiroikuma_ui_root);

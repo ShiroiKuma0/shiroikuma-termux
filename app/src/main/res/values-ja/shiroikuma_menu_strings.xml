@@ -6,4 +6,12 @@
     <string name="shiroikuma_ui_menu_icon_contact">アイコンの色：連絡先</string>
     <string name="shiroikuma_ui_menu_icon_block">アイコンの色：施錠・秘密</string>
     <string name="shiroikuma_ui_menu_delete">削除（枠・アイコン・文字）</string>
+    <!-- セッション一覧：セッションの長押し（白い熊, 2026-12-20）。 -->
+    <string name="shiroikuma_session_rename">名前を変更</string>
+    <string name="shiroikuma_session_kill">セッションを強制終了</string>
+    <string name="shiroikuma_session_kill_title">セッション「%1$s」を強制終了しますか？</string>
+    <string name="shiroikuma_session_kill_running">シェル（pid %1$d）を強制終了し、その中で動いているプログラムには切断（SIGHUP）が送られ、セッションは一覧から消えます。</string>
+    <string name="shiroikuma_session_kill_dead">このセッションは既に終了しています。一覧から消えます。</string>
+    <string name="shiroikuma_session_kill_last">最後のセッションなので、白い熊 Termux も閉じます。</string>
+    <string name="shiroikuma_session_kill_action">強制終了</string>
 </resources>

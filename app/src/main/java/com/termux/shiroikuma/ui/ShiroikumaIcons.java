@@ -71,6 +71,11 @@ public final class ShiroikumaIcons extends Drawable {
     public static final int ICON_PAGE = 42;
     /** The ⌄ of an open section. */
     public static final int ICON_CHEVRON_DOWN = 43;
+    /** The filter head (black-yellow "Filters"): search, funnel, moon (dark), chevron up. */
+    public static final int ICON_SEARCH = 44;
+    public static final int ICON_FILTER = 45;
+    public static final int ICON_MOON = 46;
+    public static final int ICON_CHEVRON_UP = 47;
 
     private static final float GRID = 24f;
     private static final float STROKE = 1.8f;
@@ -239,6 +244,34 @@ public final class ShiroikumaIcons extends Drawable {
                 p.moveTo(6.5f, 9.5f);
                 p.lineTo(12, 15);
                 p.lineTo(17.5f, 9.5f);
+                c.drawPath(p, mStroke);
+                break;
+            case ICON_CHEVRON_UP:
+                p.moveTo(6.5f, 14.5f);
+                p.lineTo(12, 9);
+                p.lineTo(17.5f, 14.5f);
+                c.drawPath(p, mStroke);
+                break;
+            case ICON_SEARCH:
+                c.drawCircle(10.5f, 10.5f, 6, mStroke);
+                c.drawLine(15, 15, 20, 20, mStroke);
+                break;
+            case ICON_FILTER:
+                p.moveTo(4, 5);
+                p.lineTo(20, 5);
+                p.lineTo(14, 12.5f);
+                p.lineTo(14, 19);
+                p.lineTo(10, 17);
+                p.lineTo(10, 12.5f);
+                p.close();
+                c.drawPath(p, mStroke);
+                break;
+            case ICON_MOON:
+                p.moveTo(15.5f, 4.2f);
+                p.cubicTo(8.5f, 4.5f, 5.5f, 13.5f, 10.5f, 17.8f);
+                p.cubicTo(13.5f, 20.4f, 18.5f, 19.8f, 20.2f, 16.6f);
+                p.cubicTo(14.2f, 17.4f, 10.6f, 9.6f, 15.5f, 4.2f);
+                p.close();
                 c.drawPath(p, mStroke);
                 break;
             case ICON_GLOBE:

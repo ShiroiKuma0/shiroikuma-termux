@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- shiroikuma-termux: the black-yellow filter head ("Filters", settled 2026-12-15) and its section of the UI page. -->
+<resources>
+    <string name="shiroikuma_filter_search_schemes">Search schemes</string>
+    <string name="shiroikuma_filter_clear_all">Clear every filter</string>
+    <string name="shiroikuma_filter_clear_text">Empty the search</string>
+    <string name="shiroikuma_filter_fold">Filters</string>
+    <string name="shiroikuma_filter_fold_explain">Opens the filters under this row and folds them again. They stay open, also after the app was closed, until you fold them. The number on the button counts the filters that are on.</string>
+    <string name="shiroikuma_filter_none_on">No filter is on</string>
+    <string name="shiroikuma_filter_group_state">State</string>
+    <string name="shiroikuma_filter_group_sort">Sort by</string>
+    <string name="shiroikuma_filter_size_all">All</string>
+    <string name="shiroikuma_filter_size_less">Less</string>
+    <string name="shiroikuma_filter_help">Hold a chip and drag it: rearrange, or pin it up in the row.</string>
+    <string name="shiroikuma_filter_clear">Clear</string>
+    <string name="shiroikuma_filter_all">All</string>
+    <string name="shiroikuma_filter_all_explain">Shows every item; no state is chosen. It always stands first.</string>
+    <string name="shiroikuma_filter_drag_hint">Hold it and carry it to move it within its line. Carried up into the row, it is pinned there; carried back down, it is unpinned.</string>
+    <string name="shiroikuma_filter_settings">Filter settings</string>
+    <string name="shiroikuma_scheme_dark">Dark</string>
+    <string name="shiroikuma_scheme_light">Light</string>
+    <string name="shiroikuma_scheme_sort_name">Name</string>
+    <string name="shiroikuma_scheme_sort_brightness">Brightness</string>
+    <string name="shiroikuma_scheme_dark_explain">Shows only the schemes with a dark background. A tap on the dark part of the bar under the search field does the same.</string>
+    <string name="shiroikuma_scheme_light_explain">Shows only the schemes with a light background. A tap on the light part of the bar under the search field does the same.</string>
+    <string name="shiroikuma_scheme_sort_name_explain">Sorts the schemes by name, the house scheme first. A second tap reverses the order.</string>
+    <string name="shiroikuma_scheme_sort_brightness_explain">Sorts the schemes from the darkest background to the lightest. A second tap reverses the order.</string>
+    <!-- the UI page -->
+    <string name="shiroikuma_ui_section_filters">Filters</string>
+    <string name="shiroikuma_filters_hint">The search field, share bar, chips and fold-under over a list that can be narrowed — so far the colour-scheme picker of the Terminal section.</string>
+    <string name="shiroikuma_filter_role_base">Base: search field, All, sorting, fold button</string>
+    <string name="shiroikuma_filter_role_dark">State: dark</string>
+    <string name="shiroikuma_filter_role_light">State: light</string>
+    <string name="shiroikuma_filter_role_badge">Badge</string>
+    <string name="shiroikuma_filter_role_on_frame">Frame of what is on</string>
+    <string name="shiroikuma_filter_role_glow">Glow</string>
+    <string name="shiroikuma_filter_role_bar">Share bar height</string>
+    <string name="shiroikuma_filter_role_bar_dim">Share bar: segments not chosen</string>
+    <string name="shiroikuma_filter_reset_order">Reset filter order</string>
+    <string name="shiroikuma_filter_reset_order_desc">Puts the filter chips back in their original order and pins them as they were.</string>
+    <string name="shiroikuma_filter_reset_order_done">Filter order reset</string>
+</resources>

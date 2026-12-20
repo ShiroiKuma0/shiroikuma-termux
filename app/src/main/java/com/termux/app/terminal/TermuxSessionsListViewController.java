@@ -23,7 +23,6 @@ import com.termux.app.TermuxActivity;
 import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
 import com.termux.shared.theme.NightMode;
 import com.termux.shared.theme.ThemeUtils;
-import com.termux.shiroikuma.ui.ShiroikumaChrome;
 import com.termux.terminal.TerminalSession;
 
 import java.util.List;
@@ -90,7 +89,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         int defaultColor = shouldEnableDarkTheme ? Color.WHITE : Color.BLACK;
         int color = sessionRunning || sessionAtRow.getExitStatus() == 0 ? defaultColor : Color.RED;
         sessionTitleView.setTextColor(color);
-        ShiroikumaChrome.styleSessionRow(sessionTitleView, color == Color.RED); // shiroikuma-termux: house colours / size / selected background
+        com.termux.shiroikuma.ui.ShiroikumaDrawer.styleSessionRow(sessionTitleView, color == Color.RED, () -> com.termux.shiroikuma.ui.ShiroikumaSessionMenu.confirmKill(mActivity, sessionAtRow)); // shiroikuma-termux: house look, framed current session, ✕ to kill
         return sessionRowView;
     }
 
@@ -104,7 +103,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
     @Override
     public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
         final TermuxSession selectedSession = getItem(position);
-        mActivity.getTermuxTerminalSessionClient().renameSession(selectedSession.getTerminalSession());
+        com.termux.shiroikuma.ui.ShiroikumaSessionMenu.show(mActivity, selectedSession.getTerminalSession()); // shiroikuma-termux: Rename + Kill session (was: rename only)
         return true;
     }
 

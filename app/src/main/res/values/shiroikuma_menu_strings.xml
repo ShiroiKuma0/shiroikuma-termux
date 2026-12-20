@@ -7,4 +7,12 @@
     <string name="shiroikuma_ui_menu_icon_contact">Icon: contact</string>
     <string name="shiroikuma_ui_menu_icon_block">Icon: lock / secret</string>
     <string name="shiroikuma_ui_menu_delete">Delete (frame, icon and text)</string>
+    <!-- The sessions drawer: a long press on a session (白い熊, 2026-12-20). -->
+    <string name="shiroikuma_session_rename">Rename</string>
+    <string name="shiroikuma_session_kill">Kill session</string>
+    <string name="shiroikuma_session_kill_title">Kill the session “%1$s”?</string>
+    <string name="shiroikuma_session_kill_running">Its shell (pid %1$d) is killed, the programs running in it are hung up, and the session leaves the list.</string>
+    <string name="shiroikuma_session_kill_dead">The session has already ended. It leaves the list.</string>
+    <string name="shiroikuma_session_kill_last">It is the last session, so 白い熊 Termux closes too.</string>
+    <string name="shiroikuma_session_kill_action">Kill</string>
 </resources>
