@@ -64,21 +64,7 @@ public final class ShiroikumaChrome {
     public static void apply(@NonNull TermuxActivity activity) {
         Context c = activity;
 
-        View drawer = activity.findViewById(R.id.left_drawer);
-        if (drawer != null) drawer.setBackgroundColor(color(c, DRAWER_BG));
-
-        ImageButton gear = activity.findViewById(R.id.settings_button);
-        if (gear != null) ImageViewCompat.setImageTintList(gear, ColorStateList.valueOf(color(c, DRAWER_ICON_TINT)));
-
-        int buttonText = color(c, DRAWER_BUTTON_TEXT);
-        for (int id : new int[]{R.id.toggle_keyboard_button, R.id.new_session_button}) {
-            View b = activity.findViewById(id);
-            if (b instanceof TextView) {
-                ((TextView) b).setTextColor(buttonText);
-                if (b instanceof MaterialButton)
-                    ((MaterialButton) b).setRippleColor(ColorStateList.valueOf(withAlpha(buttonText, 0x33)));
-            }
-        }
+        ShiroikumaDrawer.apply(activity); // drawer: header / bottom pills, width (白い熊, 2026-12-20)
 
         // The session rows are styled as the adapter binds them (styleSessionRow); ask for a rebind.
         ListView sessions = activity.findViewById(R.id.terminal_sessions_list);
@@ -144,24 +130,6 @@ public final class ShiroikumaChrome {
         b.setStrokeWidth(Math.round(strokeDp * density));
         b.setCornerRadius(Math.round(value(c, EXTRAKEYS_CORNER_DP) * density));
         b.setRippleColor(ColorStateList.valueOf(withAlpha(color(c, EXTRAKEYS_TEXT), 0x33)));
-    }
-
-    /**
-     * One session row of the drawer list (hooked at the end of
-     * {@code TermuxSessionsListViewController.getView()}): text colour (dead sessions in the
-     * dead-session colour), text size, and an activated-state background in the selected colour
-     * under a ripple in the text colour.
-     */
-    public static void styleSessionRow(@NonNull TextView title, boolean dead) {
-        Context c = title.getContext();
-        int text = color(c, dead ? SESSION_DEAD_TEXT : SESSION_TEXT);
-        title.setTextColor(text);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, value(c, SESSION_TEXT_SIZE_SP));
-
-        StateListDrawable states = new StateListDrawable();
-        states.addState(new int[]{android.R.attr.state_activated}, new ColorDrawable(color(c, SESSION_SELECTED_BG)));
-        states.addState(new int[0], new ColorDrawable(Color.TRANSPARENT));
-        title.setBackground(new RippleDrawable(ColorStateList.valueOf(withAlpha(text, 0x33)), states, null));
     }
 
     // ---- the secondary activities (Settings, Help, Report, our page) ---------------------------

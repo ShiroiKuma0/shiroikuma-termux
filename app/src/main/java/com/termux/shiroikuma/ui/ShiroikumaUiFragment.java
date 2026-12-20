@@ -113,7 +113,7 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
 
     private static final String[] COLOR_KEYS = {
         EXTRAKEYS_BG, EXTRAKEYS_TEXT, EXTRAKEYS_ACTIVE_TEXT, EXTRAKEYS_ACTIVE_BG, EXTRAKEYS_BORDER_COLOR,
-        DRAWER_BG, DRAWER_BUTTON_TEXT, DRAWER_ICON_TINT, SESSION_TEXT, SESSION_SELECTED_BG, SESSION_DEAD_TEXT,
+        DRAWER_BG, DRAWER_BUTTON_TEXT, DRAWER_ICON_SETTINGS, DRAWER_ICON_UI, DRAWER_ICON_KEYBOARD, DRAWER_ICON_NEW, SESSION_TEXT, SESSION_SELECTED_FRAME, SESSION_ICON, SESSION_KILL, DRAWER_SPLITTER, SESSION_DEAD_TEXT,
         TOOLBAR_BG, TOOLBAR_TEXT, TOOLBAR_ICON, STATUSBAR_BG, NAVBAR_BG,
         DIALOG_BG, DIALOG_TEXT, DIALOG_TITLE, DIALOG_BUTTON, DIALOG_BORDER_COLOR,
         MENU_BG, MENU_TEXT, MENU_BORDER_COLOR,
@@ -126,6 +126,9 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
         CHIP_FRAME, CHIP_TEXT, SWATCH_FRAME, SLIDER, SLIDER_TRACK,
         SECTION_BASE, SECTION_CONTROLS, SECTION_WORDS, SECTION_FRAME, SECTION_REACH, SECTION_WARNING, SECTION_FLASH,
     };
+    /** The section 「Filters」: the look of every filter head (so far the colour-scheme picker). */
+    private static final String[] FILTER_COLOR_KEYS = {FILTER_BASE, FILTER_STATE_DARK, FILTER_STATE_LIGHT, FILTER_BADGE};
+    private static final String[] FILTER_SIZE_KEYS = {FILTER_ON_FRAME_DP, FILTER_GLOW_DP, FILTER_BAR_DP, FILTER_BAR_DIM_PCT};
     /** Rows whose summary is a value (a path, a name, a list), not an explanation. */
     private static final String[] VALUE_ROW_KEYS = {
         "export_dir", "last_export", "automation_token", "external_apps_callers", "trusted_last_refusal",
@@ -153,6 +156,7 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
         // "buttons", never "controls": section_controls is the key of a colour role
         {"buttons", ICON_TOGGLE, SECTION_CONTROLS},
         {"page", ICON_PAGE, SECTION_BASE},
+        {"filters", ICON_FILTER, SECTION_CONTROLS},
         {"maintenance", ICON_WARNING, SECTION_WARNING},
     };
     private static final String[] SIZE_KEYS = {
@@ -210,6 +214,9 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
         for (String key : COLOR_KEYS) wireColor(key, null);
         for (String key : PAGE_COLOR_KEYS) wireColor(key, this::repaintPage);
         for (String key : SIZE_KEYS) wireSize(key, null);
+        // The filter head is drawn when its list opens: nothing on screen to preview.
+        for (String key : FILTER_COLOR_KEYS) wireColor(key, () -> { });
+        for (String key : FILTER_SIZE_KEYS) wireSize(key, () -> { });
         wireWidget();
         wireFloat();
         wireReset();
@@ -347,6 +354,13 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
             ShiroikumaPageState.resetOrder(ctx);
             applyOrder();
             Toast.makeText(ctx, R.string.shiroikuma_page_reset_order_done, Toast.LENGTH_SHORT).show();
+            return true;
+        });
+
+        ShiroikumaPreference resetFilters = findPreference("reset_filter_order");
+        if (resetFilters != null) resetFilters.setOnPreferenceClickListener(p -> {
+            ShiroikumaFilters.resetOrder(ctx);
+            Toast.makeText(ctx, R.string.shiroikuma_filter_reset_order_done, Toast.LENGTH_SHORT).show();
             return true;
         });
     }
@@ -752,14 +766,17 @@ public class ShiroikumaUiFragment extends PreferenceFragmentCompat implements Sh
         // it into view. A row key works too.
         Bundle args = getArguments();
         String scrollTo = args != null ? args.getString(ARG_SCROLL_TO) : null;
-        if (scrollTo != null && savedInstanceState == null) {
-            Preference target = findPreference(scrollTo);
-            if (target instanceof ShiroikumaSectionCategory) {
-                jump((ShiroikumaSectionCategory) target);
-            } else if (target != null) {
-                if (target.getParent() instanceof ShiroikumaSectionCategory) ((ShiroikumaSectionCategory) target.getParent()).setOpen(true, true);
-                scrollToPreference(target);
-            }
+        if (scrollTo != null && savedInstanceState == null) reveal(scrollTo);
+    }
+
+    /** Unfolds the section {@code key} (or the section of the row {@code key}) and scrolls to it. */
+    public void reveal(@NonNull String key) {
+        Preference target = findPreference(key);
+        if (target instanceof ShiroikumaSectionCategory) {
+            jump((ShiroikumaSectionCategory) target);
+        } else if (target != null) {
+            if (target.getParent() instanceof ShiroikumaSectionCategory) ((ShiroikumaSectionCategory) target.getParent()).setOpen(true, true);
+            scrollToPreference(target);
         }
     }
 

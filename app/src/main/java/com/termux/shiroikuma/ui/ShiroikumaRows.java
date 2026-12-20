@@ -103,6 +103,10 @@ public final class ShiroikumaRows {
         {"float_open", ICON_WINDOW, VIEW},
         {"float_notification_text", ICON_BELL, VIEW},
         {"reset_order", ICON_SORT, CONNECT},
+        {"reset_filter_order", ICON_FILTER, CONNECT},
+        {"filter_glow_dp", ICON_SUN, VIEW},
+        {"filter_bar_dp", ICON_BAR, VIEW},
+        {"filter_bar_dim_pct", ICON_BAR, VIEW},
         {"reset_ui", ICON_RESET, CONNECT},
     };
 
@@ -116,16 +120,17 @@ public final class ShiroikumaRows {
         if (key.startsWith("trusted_run:")) return new int[]{ICON_TERMINAL, CONNECT};
         if (key.startsWith("trusted_restore:")) return new int[]{ICON_EXPORT, SHARE};
         int role = key.startsWith("menu_icon_") || key.equals(MENU_DELETE) || key.startsWith("section_")
-            || key.startsWith("switch_") || key.equals(PAGE_WARNING) || key.equals(SESSION_DEAD_TEXT) ? OWN : VIEW;
+            || key.startsWith("switch_") || key.startsWith("filter_state_") || key.equals(FILTER_BADGE) || key.equals(PAGE_WARNING) || key.equals(SESSION_DEAD_TEXT) || key.equals(SESSION_KILL) || key.equals(SESSION_ICON) || key.startsWith("drawer_icon_") ? OWN : VIEW;
         int icon;
         if (key.startsWith("switch_")) icon = ICON_TOGGLE;
-        else if (key.endsWith("_border_dp") || key.endsWith("_border_color") || key.endsWith("_frame") || key.equals(PAGE_DIVIDER)) icon = ICON_FRAME;
+        else if (key.endsWith("_border_dp") || key.endsWith("_border_color") || key.endsWith("_frame") || key.endsWith("_frame_dp") || key.equals(PAGE_DIVIDER)) icon = ICON_FRAME;
         else if (key.endsWith("_corner_dp")) icon = ICON_CORNER;
         else if (key.endsWith("_size_sp")) icon = ICON_SIZE;
         else if (key.endsWith("_bg") || key.endsWith("background")) icon = ICON_SQUARE;
         else if (key.equals(SLIDER) || key.equals(SLIDER_TRACK)) icon = ICON_SLIDERS;
         else if (key.equals(PAGE_WARNING)) icon = ICON_WARNING;
-        else if (key.contains("icon") || key.startsWith("section_")) icon = ICON_DROP;
+        else if (key.contains("icon") || key.startsWith("section_") || key.startsWith("filter_state_")
+            || key.equals(FILTER_BADGE) || key.equals(FILTER_BASE)) icon = ICON_DROP;
         else icon = ICON_TEXT; // a text / label / title / heading / value colour
         return new int[]{icon, role};
     }

@@ -48,6 +48,17 @@ public final class ShiroikumaTheme {
     public static final String SESSION_SELECTED_BG = "session_selected_bg";
     public static final String SESSION_DEAD_TEXT = "session_dead_text";
     public static final String SESSION_TEXT_SIZE_SP = "session_text_size_sp";
+    // The drawer in the house look (白い熊, 2026-12-20): the current session is framed, never filled.
+    public static final String SESSION_SELECTED_FRAME = "session_selected_frame";
+    public static final String SESSION_ICON = "session_icon";
+    public static final String SESSION_KILL = "session_kill";
+    public static final String DRAWER_SPLITTER = "drawer_splitter";
+    public static final String DRAWER_ICON_SETTINGS = "drawer_icon_settings";
+    public static final String DRAWER_ICON_UI = "drawer_icon_ui";
+    public static final String DRAWER_ICON_KEYBOARD = "drawer_icon_keyboard";
+    public static final String DRAWER_ICON_NEW = "drawer_icon_new";
+    /** Bookkeeping, not a role: the drawer's width as dragged at its splitter (dp; absent = 240). */
+    public static final String DRAWER_WIDTH_DP = "drawer_width_dp";
     // --- toolbar / status bar ---
     public static final String TOOLBAR_BG = "toolbar_bg";
     public static final String TOOLBAR_TEXT = "toolbar_text";
@@ -115,6 +126,24 @@ public final class ShiroikumaTheme {
     public static final String SECTION_REACH = "section_reach";
     public static final String SECTION_WARNING = "section_warning";
     public static final String SECTION_FLASH = "section_flash";
+    // --- the filter head (black-yellow "Filters"; so far the colour-scheme picker) ---
+    /** The base of the filter head: the search field, "All", the sort chips, the fold button. */
+    public static final String FILTER_BASE = "filter_base";
+    /** The two states of a scheme, by its background: what the state means. */
+    public static final String FILTER_STATE_DARK = "filter_state_dark";
+    public static final String FILTER_STATE_LIGHT = "filter_state_light";
+    /** The filled badge on the fold button (its number is drawn in black). */
+    public static final String FILTER_BADGE = "filter_badge";
+    /** Frame of a chosen chip, token and fold button; a chip that is off keeps 1.25 dp. */
+    public static final String FILTER_ON_FRAME_DP = "filter_on_frame_dp";
+    /** The soft glow around what is on — the only glow of the app; 0 = none. */
+    public static final String FILTER_GLOW_DP = "filter_glow_dp";
+    /** Height of the share bar; the chosen segment is twice as high. */
+    public static final String FILTER_BAR_DP = "filter_bar_dp";
+    /** Opacity of the segments that are not chosen, in per cent. */
+    public static final String FILTER_BAR_DIM_PCT = "filter_bar_dim_pct";
+    /** Prefix of the filter heads' arrangement (order, pins, fold state): kept by a reset. */
+    public static final String FILTERS_PREFIX = "filters_";
     // --- the page's arrangement and the app language (strings; kept by a reset) ---
     /** BCP-47 tag of the app language, absent / empty = the system's. See AppLanguage. */
     public static final String APP_LANGUAGE = "app_language";
@@ -160,6 +189,10 @@ public final class ShiroikumaTheme {
                 return 0xFF8C8C00; // opaque dim yellow, never a faded one
             case SECTION_CONTROLS:
                 return 0xFF00A550; // heavy green
+            case FILTER_STATE_DARK:
+                return 0xFF0066FF; // heavy blue
+            case FILTER_STATE_LIGHT:
+                return 0xFF00B0FF; // light blue
             case SECTION_WORDS:
                 return 0xFF00B0FF; // light blue
             case SECTION_FRAME:
@@ -175,7 +208,17 @@ public final class ShiroikumaTheme {
             case EXTRAKEYS_ACTIVE_BG:
             case SESSION_SELECTED_BG:
                 return SELECTED;
+            case DRAWER_ICON_SETTINGS:
+            case DRAWER_ICON_NEW:
+                return 0xFF00A550; // heavy green: controls / start something
+            case DRAWER_ICON_UI:
+                return 0xFF0066FF; // heavy blue: the look
+            case SESSION_ICON:
+                return 0xFF00B0FF; // light blue: a terminal to type in
+            case DRAWER_ICON_KEYBOARD:
+                return 0xFFFF8000; // orange
             case SESSION_DEAD_TEXT:
+            case SESSION_KILL:
                 return RED;
             case MENU_ICON_CONNECT:
                 return 0xFF00A550; // heavy green
@@ -190,7 +233,8 @@ public final class ShiroikumaTheme {
             default:
                 // extrakeys_text/border, drawer_button_text/icon_tint, session_text, toolbar_text/icon,
                 // dialog_text/title/button/border, menu_text/border, widget_text, float_border_color,
-                // page_heading/label/value/icon, chip_*, swatch_frame, slider, pill_*, switch_on, section_base
+                // page_heading/label/value/icon, chip_*, swatch_frame, slider, pill_*, switch_on, section_base,
+                // filter_base, filter_badge
                 return YELLOW;
         }
     }
@@ -220,6 +264,14 @@ public final class ShiroikumaTheme {
                 return 1;
             case FLOAT_CORNER_DP:
                 return 8;
+            case FILTER_ON_FRAME_DP:
+                return 3;
+            case FILTER_GLOW_DP:
+                return 6;
+            case FILTER_BAR_DP:
+                return 4;
+            case FILTER_BAR_DIM_PCT:
+                return 38;
             default:
                 return 0;
         }
@@ -258,7 +310,8 @@ public final class ShiroikumaTheme {
 
     /**
      * Wipes every colour and size back to the house default. Kept: the first-run marker, the app
-     * language and the page's arrangement (section order, open sections) — none of them a look.
+     * language, the page's arrangement (section order, open sections) and the filter heads'
+     * arrangement ({@link #FILTERS_PREFIX}) — none of them a look.
      */
     public static void reset(@NonNull Context context) {
         SharedPreferences p = prefs(context);
@@ -266,7 +319,12 @@ public final class ShiroikumaTheme {
         String language = p.getString(APP_LANGUAGE, null);
         String order = p.getString(SECTION_ORDER, null);
         String open = p.getString(SECTIONS_OPEN, null);
+        java.util.Map<String, String> filters = new java.util.HashMap<>();
+        for (java.util.Map.Entry<String, ?> en : p.getAll().entrySet()) {
+            if (en.getKey().startsWith(FILTERS_PREFIX) && en.getValue() instanceof String) filters.put(en.getKey(), (String) en.getValue());
+        }
         SharedPreferences.Editor e = p.edit().clear().putBoolean(DEFAULTS_WRITTEN, written);
+        for (java.util.Map.Entry<String, String> en : filters.entrySet()) e.putString(en.getKey(), en.getValue());
         if (language != null) e.putString(APP_LANGUAGE, language);
         if (order != null) e.putString(SECTION_ORDER, order);
         if (open != null) e.putString(SECTIONS_OPEN, open);
